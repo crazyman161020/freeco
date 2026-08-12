@@ -1,0 +1,709 @@
+{
+  "version": 3,
+  "anchor": "2024-04-22T22:52:54",
+  "strategy": "before",
+  "files": 116,
+  "capture_range": [
+    "2021-12-24T11:59:31",
+    "2024-04-22T22:52:54"
+  ],
+  "failed": [],
+  "contents": [
+    {
+      "url": "http://freeco.co.in/Services/alt_text.html",
+      "captured": "20220111042839",
+      "mimetype": "text/html",
+      "file": "Services/alt_text.html"
+    },
+    {
+      "url": "http://freeco.co.in/Services/animated_videos.html",
+      "captured": "20211231224953",
+      "mimetype": "text/html",
+      "file": "Services/animated_videos.html"
+    },
+    {
+      "url": "http://freeco.co.in/Services/assessment_development.html",
+      "captured": "20211231224954",
+      "mimetype": "text/html",
+      "file": "Services/assessment_development.html"
+    },
+    {
+      "url": "http://freeco.co.in/Services/automation.html",
+      "captured": "20220104105055",
+      "mimetype": "text/html",
+      "file": "Services/automation.html"
+    },
+    {
+      "url": "http://freeco.co.in/Services/book_digitization.html",
+      "captured": "20220111154908",
+      "mimetype": "text/html",
+      "file": "Services/book_digitization.html"
+    },
+    {
+      "url": "http://freeco.co.in/Services/copy_editing.html",
+      "captured": "20220104105055",
+      "mimetype": "text/html",
+      "file": "Services/copy_editing.html"
+    },
+    {
+      "url": "http://freeco.co.in/Services/crash_courses.html",
+      "captured": "20220112212118",
+      "mimetype": "text/html",
+      "file": "Services/crash_courses.html"
+    },
+    {
+      "url": "http://freeco.co.in/Services/curriculum_designing.html",
+      "captured": "20220111224851",
+      "mimetype": "text/html",
+      "file": "Services/curriculum_designing.html"
+    },
+    {
+      "url": "http://freeco.co.in/Services/doubt_solving.html",
+      "captured": "20220111154902",
+      "mimetype": "text/html",
+      "file": "Services/doubt_solving.html"
+    },
+    {
+      "url": "http://freeco.co.in/Services/manuals.html",
+      "captured": "20220113060613",
+      "mimetype": "text/html",
+      "file": "Services/manuals.html"
+    },
+    {
+      "url": "http://freeco.co.in/Services/online_tutoring.html",
+      "captured": "20220106180904",
+      "mimetype": "text/html",
+      "file": "Services/online_tutoring.html"
+    },
+    {
+      "url": "http://freeco.co.in/Services/ppt_design.html",
+      "captured": "20220102153316",
+      "mimetype": "text/html",
+      "file": "Services/ppt_design.html"
+    },
+    {
+      "url": "http://freeco.co.in/Services/quality_check.html",
+      "captured": "20211224115931",
+      "mimetype": "text/html",
+      "file": "Services/quality_check.html"
+    },
+    {
+      "url": "http://freeco.co.in/Services/slm_creation.html",
+      "captured": "20220106180905",
+      "mimetype": "text/html",
+      "file": "Services/slm_creation.html"
+    },
+    {
+      "url": "http://freeco.co.in/Services/text_solutions.html",
+      "captured": "20211228073303",
+      "mimetype": "text/html",
+      "file": "Services/text_solutions.html"
+    },
+    {
+      "url": "http://freeco.co.in/Services/transcripting.html",
+      "captured": "20220111224851",
+      "mimetype": "text/html",
+      "file": "Services/transcripting.html"
+    },
+    {
+      "url": "http://freeco.co.in/Services/translation.html",
+      "captured": "20220106180903",
+      "mimetype": "text/html",
+      "file": "Services/translation.html"
+    },
+    {
+      "url": "http://freeco.co.in/Services/type_setting.html",
+      "captured": "20220104105059",
+      "mimetype": "text/html",
+      "file": "Services/type_setting.html"
+    },
+    {
+      "url": "http://freeco.co.in/Services/video_lectures.html",
+      "captured": "20211224115931",
+      "mimetype": "text/html",
+      "file": "Services/video_lectures.html"
+    },
+    {
+      "url": "http://freeco.co.in/Services/video_solutions.html",
+      "captured": "20220111001828",
+      "mimetype": "text/html",
+      "file": "Services/video_solutions.html"
+    },
+    {
+      "url": "http://freeco.co.in/about.html",
+      "captured": "20220106180903",
+      "mimetype": "text/html",
+      "file": "about.html"
+    },
+    {
+      "url": "http://freeco.co.in/blog.html",
+      "captured": "20221007150957",
+      "mimetype": "text/html",
+      "file": "blog.html"
+    },
+    {
+      "url": "http://freeco.co.in/contact.html",
+      "captured": "20220111224849",
+      "mimetype": "text/html",
+      "file": "contact.html"
+    },
+    {
+      "url": "http://freeco.co.in/css/animate.css",
+      "captured": "20220111224850",
+      "mimetype": "text/css",
+      "file": "css/animate.css"
+    },
+    {
+      "url": "http://freeco.co.in/css/aos.css",
+      "captured": "20211228073301",
+      "mimetype": "text/css",
+      "file": "css/aos.css"
+    },
+    {
+      "url": "http://freeco.co.in/css/css/all.css",
+      "captured": "20211231224952",
+      "mimetype": "text/css",
+      "file": "css/css/all.css"
+    },
+    {
+      "url": "http://freeco.co.in/css/flaticon.css",
+      "captured": "20220112212119",
+      "mimetype": "text/css",
+      "file": "css/flaticon.css"
+    },
+    {
+      "url": "http://freeco.co.in/css/glightbox.min.css",
+      "captured": "20220111042843",
+      "mimetype": "text/css",
+      "file": "css/glightbox.min.css"
+    },
+    {
+      "url": "http://freeco.co.in/css/style.css",
+      "captured": "20220112212120",
+      "mimetype": "text/css",
+      "file": "css/style.css"
+    },
+    {
+      "url": "http://freeco.co.in/css/tiny-slider.css",
+      "captured": "20211224115932",
+      "mimetype": "text/css",
+      "file": "css/tiny-slider.css"
+    },
+    {
+      "url": "http://freeco.co.in/css/webfonts/fa-brands-400.eot",
+      "captured": "20220413203601",
+      "mimetype": "binary/octet-stream",
+      "file": "css/webfonts/fa-brands-400.eot"
+    },
+    {
+      "url": "http://freeco.co.in/css/webfonts/fa-brands-400.svg",
+      "captured": "20220401203848",
+      "mimetype": "image/svg+xml",
+      "file": "css/webfonts/fa-brands-400.svg"
+    },
+    {
+      "url": "http://freeco.co.in/css/webfonts/fa-brands-400.ttf",
+      "captured": "20220413203606",
+      "mimetype": "binary/octet-stream",
+      "file": "css/webfonts/fa-brands-400.ttf"
+    },
+    {
+      "url": "http://freeco.co.in/css/webfonts/fa-brands-400.woff",
+      "captured": "20220915232306",
+      "mimetype": "application/font-woff",
+      "file": "css/webfonts/fa-brands-400.woff"
+    },
+    {
+      "url": "http://freeco.co.in/css/webfonts/fa-brands-400.woff2",
+      "captured": "20220411134001",
+      "mimetype": "binary/octet-stream",
+      "file": "css/webfonts/fa-brands-400.woff2"
+    },
+    {
+      "url": "http://freeco.co.in/css/webfonts/fa-regular-400.eot",
+      "captured": "20220522105536",
+      "mimetype": "binary/octet-stream",
+      "file": "css/webfonts/fa-regular-400.eot"
+    },
+    {
+      "url": "http://freeco.co.in/css/webfonts/fa-regular-400.svg",
+      "captured": "20220427104043",
+      "mimetype": "image/svg+xml",
+      "file": "css/webfonts/fa-regular-400.svg"
+    },
+    {
+      "url": "http://freeco.co.in/css/webfonts/fa-regular-400.ttf",
+      "captured": "20220920205517",
+      "mimetype": "binary/octet-stream",
+      "file": "css/webfonts/fa-regular-400.ttf"
+    },
+    {
+      "url": "http://freeco.co.in/css/webfonts/fa-regular-400.woff",
+      "captured": "20220401203911",
+      "mimetype": "application/font-woff",
+      "file": "css/webfonts/fa-regular-400.woff"
+    },
+    {
+      "url": "http://freeco.co.in/css/webfonts/fa-regular-400.woff2",
+      "captured": "20220611000730",
+      "mimetype": "binary/octet-stream",
+      "file": "css/webfonts/fa-regular-400.woff2"
+    },
+    {
+      "url": "http://freeco.co.in/css/webfonts/fa-solid-900.eot",
+      "captured": "20220920205516",
+      "mimetype": "binary/octet-stream",
+      "file": "css/webfonts/fa-solid-900.eot"
+    },
+    {
+      "url": "http://freeco.co.in/css/webfonts/fa-solid-900.svg",
+      "captured": "20220401203916",
+      "mimetype": "image/svg+xml",
+      "file": "css/webfonts/fa-solid-900.svg"
+    },
+    {
+      "url": "http://freeco.co.in/css/webfonts/fa-solid-900.ttf",
+      "captured": "20220611000728",
+      "mimetype": "binary/octet-stream",
+      "file": "css/webfonts/fa-solid-900.ttf"
+    },
+    {
+      "url": "http://freeco.co.in/css/webfonts/fa-solid-900.woff",
+      "captured": "20220611000729",
+      "mimetype": "application/font-woff",
+      "file": "css/webfonts/fa-solid-900.woff"
+    },
+    {
+      "url": "http://freeco.co.in/css/webfonts/fa-solid-900.woff2",
+      "captured": "20220915232306",
+      "mimetype": "binary/octet-stream",
+      "file": "css/webfonts/fa-solid-900.woff2"
+    },
+    {
+      "url": "http://freeco.co.in/fonts/flaticon/font/Flaticon.eot",
+      "captured": "20220926121331",
+      "mimetype": "binary/octet-stream",
+      "file": "fonts/flaticon/font/Flaticon.eot"
+    },
+    {
+      "url": "http://freeco.co.in/fonts/flaticon/font/Flaticon.ttf",
+      "captured": "20220405225724",
+      "mimetype": "binary/octet-stream",
+      "file": "fonts/flaticon/font/Flaticon.ttf"
+    },
+    {
+      "url": "http://freeco.co.in/fonts/flaticon/font/Flaticond41d.eot",
+      "captured": "20220926121331",
+      "mimetype": "binary/octet-stream",
+      "file": "fonts/flaticon/font/Flaticond41d.eot"
+    },
+    {
+      "url": "http://freeco.co.in/images/A1.jpg",
+      "captured": "20211228073302",
+      "mimetype": "image/jpeg",
+      "file": "images/A1.jpg"
+    },
+    {
+      "url": "http://freeco.co.in/images/A10.jpg",
+      "captured": "20220111154905",
+      "mimetype": "image/jpeg",
+      "file": "images/A10.jpg"
+    },
+    {
+      "url": "http://freeco.co.in/images/A11.jpg",
+      "captured": "20220113060609",
+      "mimetype": "image/jpeg",
+      "file": "images/A11.jpg"
+    },
+    {
+      "url": "http://freeco.co.in/images/A12.jpg",
+      "captured": "20220112212121",
+      "mimetype": "image/jpeg",
+      "file": "images/A12.jpg"
+    },
+    {
+      "url": "http://freeco.co.in/images/A13.jpg",
+      "captured": "20220102153312",
+      "mimetype": "image/jpeg",
+      "file": "images/A13.jpg"
+    },
+    {
+      "url": "http://freeco.co.in/images/A2.jpg",
+      "captured": "20220113060611",
+      "mimetype": "image/jpeg",
+      "file": "images/A2.jpg"
+    },
+    {
+      "url": "http://freeco.co.in/images/A3.jpg",
+      "captured": "20220102153314",
+      "mimetype": "image/jpeg",
+      "file": "images/A3.jpg"
+    },
+    {
+      "url": "http://freeco.co.in/images/A4.jpg",
+      "captured": "20220111001827",
+      "mimetype": "image/jpeg",
+      "file": "images/A4.jpg"
+    },
+    {
+      "url": "http://freeco.co.in/images/A5%20copy.jpg",
+      "captured": "20220426224119",
+      "mimetype": "image/jpeg",
+      "file": "images/A5_copy.jpg"
+    },
+    {
+      "url": "http://freeco.co.in/images/A6.jpg",
+      "captured": "20220104105057",
+      "mimetype": "image/jpeg",
+      "file": "images/A6.jpg"
+    },
+    {
+      "url": "http://freeco.co.in/images/A7.jpg",
+      "captured": "20220111042842",
+      "mimetype": "image/jpeg",
+      "file": "images/A7.jpg"
+    },
+    {
+      "url": "http://freeco.co.in/images/A8.jpg",
+      "captured": "20220112212120",
+      "mimetype": "image/jpeg",
+      "file": "images/A8.jpg"
+    },
+    {
+      "url": "http://freeco.co.in/images/A9.jpg",
+      "captured": "20220112212122",
+      "mimetype": "image/jpeg",
+      "file": "images/A9.jpg"
+    },
+    {
+      "url": "http://freeco.co.in/images/COO.jpg",
+      "captured": "20220512222758",
+      "mimetype": "image/jpeg",
+      "file": "images/COO.jpg"
+    },
+    {
+      "url": "http://freeco.co.in/images/Clients/BRAINLY.png",
+      "captured": "20220111001829",
+      "mimetype": "image/png",
+      "file": "images/Clients/BRAINLY.png"
+    },
+    {
+      "url": "http://freeco.co.in/images/Clients/BYTEDANCE%20INDIA.png",
+      "captured": "20220112212118",
+      "mimetype": "image/png",
+      "file": "images/Clients/BYTEDANCE_INDIA.png"
+    },
+    {
+      "url": "http://freeco.co.in/images/Clients/DOUBTNUT.jpeg",
+      "captured": "20220111154903",
+      "mimetype": "image/jpeg",
+      "file": "images/Clients/DOUBTNUT.jpeg"
+    },
+    {
+      "url": "http://freeco.co.in/images/Clients/EMBIBE.jpeg",
+      "captured": "20211228073302",
+      "mimetype": "image/jpeg",
+      "file": "images/Clients/EMBIBE.jpeg"
+    },
+    {
+      "url": "http://freeco.co.in/images/Clients/MELVANO.jpg",
+      "captured": "20220111154904",
+      "mimetype": "image/jpeg",
+      "file": "images/Clients/MELVANO.jpg"
+    },
+    {
+      "url": "http://freeco.co.in/images/Clients/TOPPR%20LEARNING.png",
+      "captured": "20220106180903",
+      "mimetype": "image/png",
+      "file": "images/Clients/TOPPR_LEARNING.png"
+    },
+    {
+      "url": "http://freeco.co.in/images/Clients/UNACADEMY.webp",
+      "captured": "20220111001830",
+      "mimetype": "image/webp",
+      "file": "images/Clients/UNACADEMY.webp"
+    },
+    {
+      "url": "http://freeco.co.in/images/Illustrations/Alt%20Text.svg",
+      "captured": "20220509121743",
+      "mimetype": "image/svg+xml",
+      "file": "images/Illustrations/Alt_Text.svg"
+    },
+    {
+      "url": "http://freeco.co.in/images/Illustrations/Animated%20Videos.svg",
+      "captured": "20220413203552",
+      "mimetype": "image/svg+xml",
+      "file": "images/Illustrations/Animated_Videos.svg"
+    },
+    {
+      "url": "http://freeco.co.in/images/Illustrations/Assessment%20Development.svg",
+      "captured": "20220915232308",
+      "mimetype": "image/svg+xml",
+      "file": "images/Illustrations/Assessment_Development.svg"
+    },
+    {
+      "url": "http://freeco.co.in/images/Illustrations/Book%20Digitalization.svg",
+      "captured": "20220712032106",
+      "mimetype": "image/svg+xml",
+      "file": "images/Illustrations/Book_Digitalization.svg"
+    },
+    {
+      "url": "http://freeco.co.in/images/Illustrations/Business%20Automation.svg",
+      "captured": "20220926001642",
+      "mimetype": "image/svg+xml",
+      "file": "images/Illustrations/Business_Automation.svg"
+    },
+    {
+      "url": "http://freeco.co.in/images/Illustrations/Live%20Doubt%20Solving.svg",
+      "captured": "20220505204848",
+      "mimetype": "image/svg+xml",
+      "file": "images/Illustrations/Live_Doubt_Solving.svg"
+    },
+    {
+      "url": "http://freeco.co.in/images/Illustrations/PPT%20Creation.svg",
+      "captured": "20220924233031",
+      "mimetype": "image/svg+xml",
+      "file": "images/Illustrations/PPT_Creation.svg"
+    },
+    {
+      "url": "http://freeco.co.in/images/Illustrations/Quality%20Check.svg",
+      "captured": "20220220123447",
+      "mimetype": "image/svg+xml",
+      "file": "images/Illustrations/Quality_Check.svg"
+    },
+    {
+      "url": "http://freeco.co.in/images/Illustrations/Text%20Solutions%201.svg",
+      "captured": "20220921132819",
+      "mimetype": "image/svg+xml",
+      "file": "images/Illustrations/Text_Solutions_1.svg"
+    },
+    {
+      "url": "http://freeco.co.in/images/Illustrations/Transcripting.svg",
+      "captured": "20220922190424",
+      "mimetype": "image/svg+xml",
+      "file": "images/Illustrations/Transcripting.svg"
+    },
+    {
+      "url": "http://freeco.co.in/images/Illustrations/Translation.svg",
+      "captured": "20220914202605",
+      "mimetype": "image/svg+xml",
+      "file": "images/Illustrations/Translation.svg"
+    },
+    {
+      "url": "http://freeco.co.in/images/Illustrations/Video%20Lectures.svg",
+      "captured": "20220507041442",
+      "mimetype": "image/svg+xml",
+      "file": "images/Illustrations/Video_Lectures.svg"
+    },
+    {
+      "url": "http://freeco.co.in/images/Illustrations/Video%20Solutions.svg",
+      "captured": "20220921115821",
+      "mimetype": "image/svg+xml",
+      "file": "images/Illustrations/Video_Solutions.svg"
+    },
+    {
+      "url": "http://freeco.co.in/images/KrishnadityaSingh.jpg",
+      "captured": "20220729053912",
+      "mimetype": "image/jpeg",
+      "file": "images/KrishnadityaSingh.jpg"
+    },
+    {
+      "url": "http://freeco.co.in/images/about.svg",
+      "captured": "20220111224850",
+      "mimetype": "image/svg+xml",
+      "file": "images/about.svg"
+    },
+    {
+      "url": "http://freeco.co.in/images/bg_1.svg",
+      "captured": "20220112212119",
+      "mimetype": "image/svg+xml",
+      "file": "images/bg_1.svg"
+    },
+    {
+      "url": "http://freeco.co.in/images/mycollection/png/003-sponsor.png",
+      "captured": "20211228073302",
+      "mimetype": "image/png",
+      "file": "images/mycollection/png/003-sponsor.png"
+    },
+    {
+      "url": "http://freeco.co.in/images/mycollection/png/004-text-format.png",
+      "captured": "20220111224852",
+      "mimetype": "image/png",
+      "file": "images/mycollection/png/004-text-format.png"
+    },
+    {
+      "url": "http://freeco.co.in/images/mycollection/png/005-automation.png",
+      "captured": "20220111001827",
+      "mimetype": "image/png",
+      "file": "images/mycollection/png/005-automation.png"
+    },
+    {
+      "url": "http://freeco.co.in/images/mycollection/png/006-translation.png",
+      "captured": "20220614120653",
+      "mimetype": "image/png",
+      "file": "images/mycollection/png/006-translation.png"
+    },
+    {
+      "url": "http://freeco.co.in/images/mycollection/png/008-video-lecture.png",
+      "captured": "20220403175318",
+      "mimetype": "image/png",
+      "file": "images/mycollection/png/008-video-lecture.png"
+    },
+    {
+      "url": "http://freeco.co.in/images/mycollection/png/010-font-design.png",
+      "captured": "20220924223324",
+      "mimetype": "image/png",
+      "file": "images/mycollection/png/010-font-design.png"
+    },
+    {
+      "url": "http://freeco.co.in/images/mycollection/png/011-curriculum.png",
+      "captured": "20220403175320",
+      "mimetype": "image/png",
+      "file": "images/mycollection/png/011-curriculum.png"
+    },
+    {
+      "url": "http://freeco.co.in/images/mycollection/png/013-online-course.png",
+      "captured": "20220511023750",
+      "mimetype": "image/png",
+      "file": "images/mycollection/png/013-online-course.png"
+    },
+    {
+      "url": "http://freeco.co.in/images/mycollection/png/014-search.png",
+      "captured": "20220403175319",
+      "mimetype": "image/png",
+      "file": "images/mycollection/png/014-search.png"
+    },
+    {
+      "url": "http://freeco.co.in/images/mycollection/png/015-alt.png",
+      "captured": "20220511023747",
+      "mimetype": "image/png",
+      "file": "images/mycollection/png/015-alt.png"
+    },
+    {
+      "url": "http://freeco.co.in/images/mycollection/png/017-education.png",
+      "captured": "20220415202121",
+      "mimetype": "image/png",
+      "file": "images/mycollection/png/017-education.png"
+    },
+    {
+      "url": "http://freeco.co.in/images/mycollection/png/018-transcript.png",
+      "captured": "20220712032105",
+      "mimetype": "image/png",
+      "file": "images/mycollection/png/018-transcript.png"
+    },
+    {
+      "url": "http://freeco.co.in/images/mycollection/png/019-files.png",
+      "captured": "20220106180902",
+      "mimetype": "image/png",
+      "file": "images/mycollection/png/019-files.png"
+    },
+    {
+      "url": "http://freeco.co.in/images/mycollection/png/020-webinar.png",
+      "captured": "20211224115931",
+      "mimetype": "image/png",
+      "file": "images/mycollection/png/020-webinar.png"
+    },
+    {
+      "url": "http://freeco.co.in/images/mycollection/png/021-chat.png",
+      "captured": "20211231224953",
+      "mimetype": "image/png",
+      "file": "images/mycollection/png/021-chat.png"
+    },
+    {
+      "url": "http://freeco.co.in/images/mycollection/png/022-font.png",
+      "captured": "20220415202121",
+      "mimetype": "image/png",
+      "file": "images/mycollection/png/022-font.png"
+    },
+    {
+      "url": "http://freeco.co.in/index.html",
+      "captured": "20221007162305",
+      "mimetype": "text/html",
+      "file": "index.html"
+    },
+    {
+      "url": "http://freeco.co.in/js/aos.js",
+      "captured": "20211231224953",
+      "mimetype": "application/javascript",
+      "file": "js/aos.js"
+    },
+    {
+      "url": "http://freeco.co.in/js/bootstrap.bundle.min.js",
+      "captured": "20220113060612",
+      "mimetype": "application/javascript",
+      "file": "js/bootstrap.bundle.min.js"
+    },
+    {
+      "url": "http://freeco.co.in/js/carousel.js",
+      "captured": "20220111154902",
+      "mimetype": "application/javascript",
+      "file": "js/carousel.js"
+    },
+    {
+      "url": "http://freeco.co.in/js/glightbox.min.js",
+      "captured": "20220111042840",
+      "mimetype": "application/javascript",
+      "file": "js/glightbox.min.js"
+    },
+    {
+      "url": "http://freeco.co.in/js/google-map.js",
+      "captured": "20220112212120",
+      "mimetype": "application/javascript",
+      "file": "js/google-map.js"
+    },
+    {
+      "url": "http://freeco.co.in/js/main.js",
+      "captured": "20220111001830",
+      "mimetype": "application/javascript",
+      "file": "js/main.js"
+    },
+    {
+      "url": "http://freeco.co.in/js/rellax.min.js",
+      "captured": "20220102153315",
+      "mimetype": "application/javascript",
+      "file": "js/rellax.min.js"
+    },
+    {
+      "url": "http://freeco.co.in/js/tiny-slider.js",
+      "captured": "20220111154903",
+      "mimetype": "application/javascript",
+      "file": "js/tiny-slider.js"
+    },
+    {
+      "url": "http://freeco.co.in/privacy.html",
+      "captured": "20220113060615",
+      "mimetype": "text/html",
+      "file": "privacy.html"
+    },
+    {
+      "url": "http://freeco.co.in/services.html",
+      "captured": "20220111154907",
+      "mimetype": "text/html",
+      "file": "services.html"
+    },
+    {
+      "url": "http://freeco.co.in/sitemap.html",
+      "captured": "20220113060614",
+      "mimetype": "text/html",
+      "file": "sitemap.html"
+    },
+    {
+      "url": "http://freeco.co.in/termsandconditions.html",
+      "captured": "20220111042841",
+      "mimetype": "text/html",
+      "file": "termsandconditions.html"
+    },
+    {
+      "url": "https://freeco.co.in/images/Illustrations/Crash%20Course.svg",
+      "captured": "20240110112800",
+      "mimetype": "text/html",
+      "file": "images/Illustrations/Crash_Course.svg"
+    },
+    {
+      "url": "https://www.freeco.co.in/",
+      "captured": "20240422225254",
+      "mimetype": "text/html",
+      "file": "index.html"
+    }
+  ]
+}
