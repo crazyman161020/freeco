@@ -1,0 +1,895 @@
+<!doctype html>
+<!--
+  FC Exam Centre — setup guide for exam centres.
+  Self-contained: no outside fonts, scripts or images, so it can be attached to any website.
+
+  DOWNLOAD: put the public link to FCExamCentre-32bit.exe in DOWNLOAD_URL (in the <script> at the
+  bottom). The page asks for the download code before downloading; the code itself isn't in the
+  page, only a hash of it (CODE_HASH), so changing the code means changing the hash.
+-->
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Step-by-step guide for exam centres: preparing the lab, installing FC Exam Centre on the host computers, connecting exam computers, running each shift and sending the responses.">
+<title>Exam centre setup guide · FC Exam Centre</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --surface-2: #f7f9fb;
+    --line: #dde3ea;
+    --text: #17212b;
+    --text-2: #46525f;
+    --text-3: #687583;
+    --accent: #155eaf;
+    --accent-2: #0f4a8c;
+    --accent-bg: #e8f0fa;
+    --accent-text: #ffffff;
+    --ok: #1a7f37; --ok-bg: #e3f4e8;
+    --info: #0a6c8f; --info-bg: #e1f2f8;
+    --warn: #8a5a00; --warn-bg: #fdf1d8;
+    --serious: #b04a00; --serious-bg: #fde8da;
+    --critical: #b3261e; --critical-bg: #fde4e2;
+    --muted: #5f6b78; --muted-bg: #edf0f3;
+    --radius: 12px;
+    --shadow: 0 1px 2px rgba(16, 24, 32, .06), 0 3px 12px rgba(16, 24, 32, .05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #11161c; --surface: #182029; --surface-2: #1d2731; --line: #2d3a47;
+      --text: #e7edf3; --text-2: #b6c2ce; --text-3: #8f9cab;
+      --accent: #5ea3ec; --accent-2: #8bbdf2; --accent-bg: #18304a; --accent-text: #0b1520;
+      --ok: #5cc679; --ok-bg: #173323; --info: #63c2e4; --info-bg: #14303b;
+      --warn: #f0c060; --warn-bg: #3a2e12; --serious: #ffa36b; --serious-bg: #3e2415;
+      --critical: #ff8a80; --critical-bg: #431c1a; --muted: #a3afbb; --muted-bg: #232d37;
+      --shadow: none;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  }
+  a { color: var(--accent); }
+  a:hover { color: var(--accent-2); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+  code, kbd, .mono { font-family: Consolas, "SF Mono", Menlo, monospace; font-size: .93em; }
+  code { background: var(--muted-bg); padding: .1em .35em; border-radius: 4px; overflow-wrap: anywhere; }
+  kbd { border: 1px solid var(--line); border-bottom-width: 2px; padding: 0 .35em; border-radius: 4px; background: var(--surface); }
+  .skip { position: absolute; left: -999px; top: 0; background: var(--accent); color: var(--accent-text); padding: .5rem 1rem; z-index: 10; }
+  .skip:focus { left: 1rem; }
+
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 1.25rem; }
+
+  header.hero { background: linear-gradient(135deg, #0f4a8c, #155eaf 55%, #1f74cc); color: #fff; padding: 2.6rem 0 2.2rem; }
+  .hero .eyebrow { text-transform: uppercase; letter-spacing: .08em; font-size: .78rem; opacity: .85; margin: 0 0 .4rem; }
+  .hero h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.2; margin: 0 0 .7rem; }
+  .hero p.lead { font-size: 1.08rem; max-width: 46rem; margin: 0 0 1.4rem; opacity: .95; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; gap: .5rem; border-radius: 10px; padding: .7rem 1.15rem;
+    font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; border: 1px solid transparent;
+  }
+  .btn svg { flex: none; }
+  .btn-light { background: #fff; color: #0f4a8c; }
+  .btn-light:hover { background: #eef4fb; color: #0f4a8c; }
+  .btn-ghost-light { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .55); }
+  .btn-ghost-light:hover { background: rgba(255, 255, 255, .12); color: #fff; }
+  .btn-primary { background: var(--accent); color: var(--accent-text); }
+  .btn-primary:hover { background: var(--accent-2); color: var(--accent-text); }
+  .btn-plain { background: var(--surface); color: var(--text); border-color: var(--line); font-weight: 500; padding: .45rem .85rem; font-size: .92rem; }
+  .btn-plain:hover { background: var(--surface-2); color: var(--text); }
+  .hero .small { font-size: .88rem; opacity: .85; margin: .8rem 0 0; }
+
+  main { padding: 2rem 0 4rem; }
+  h2.section-title { font-size: 1.25rem; margin: 2.2rem 0 .8rem; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+
+  /* Who does what */
+  .roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .8rem; }
+  .role { padding: 1rem 1.1rem; }
+  .role h3 { margin: 0 0 .3rem; font-size: 1rem; }
+  .role p { margin: 0; color: var(--text-2); font-size: .95rem; }
+
+  /* Timeline */
+  ol.timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+  ol.timeline li { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; padding: .75rem 1rem; align-items: baseline; }
+  ol.timeline .when { font-weight: 650; color: var(--accent); }
+  ol.timeline .what { color: var(--text-2); }
+  ol.timeline .what a { font-weight: 600; }
+
+  /* Contents */
+  .toc-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: .6rem; margin: 2.2rem 0 .8rem; }
+  .toc-head h2 { margin: 0; font-size: 1.25rem; }
+  .toc-tools { display: flex; gap: .5rem; flex-wrap: wrap; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: .6rem; }
+  nav.toc a {
+    display: flex; gap: .75rem; align-items: flex-start; padding: .75rem .9rem; text-decoration: none; color: var(--text);
+    background: var(--surface); border: 1px solid var(--line); border-radius: 10px; height: 100%;
+  }
+  nav.toc a:hover { border-color: var(--accent); background: var(--accent-bg); color: var(--text); }
+  nav.toc .n { flex: none; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--accent-bg); color: var(--accent); font-weight: 700; display: grid; place-items: center; font-size: .9rem; }
+  nav.toc .t { font-weight: 600; line-height: 1.3; display: block; }
+  nav.toc .m { font-size: .82rem; color: var(--text-3); display: block; margin-top: .15rem; }
+  .group-label { grid-column: 1 / -1; font-size: .78rem; text-transform: uppercase; letter-spacing: .07em; color: var(--text-3); margin: .6rem 0 0; }
+
+  /* Parts */
+  details.part { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); margin: 0 0 .8rem; scroll-margin-top: 1rem; }
+  details.part > summary {
+    list-style: none; cursor: pointer; display: flex; gap: .9rem; align-items: center; padding: 1rem 1.15rem;
+    border-radius: var(--radius);
+  }
+  details.part > summary::-webkit-details-marker { display: none; }
+  details.part > summary:hover { background: var(--surface-2); }
+  details.part[open] > summary { border-bottom: 1px solid var(--line); border-radius: var(--radius) var(--radius) 0 0; }
+  .part .n { flex: none; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--accent); color: var(--accent-text); font-weight: 700; display: grid; place-items: center; }
+  .part .titles { flex: 1; min-width: 0; }
+  .part h2 { margin: 0; font-size: 1.12rem; line-height: 1.3; }
+  .part .meta { display: block; font-size: .85rem; color: var(--text-3); margin-top: .1rem; }
+  .part .chev { flex: none; width: 1.3rem; height: 1.3rem; transition: transform .2s ease; color: var(--text-3); }
+  details.part[open] > summary .chev { transform: rotate(180deg); }
+  @media (prefers-reduced-motion: reduce) { .part .chev { transition: none; } }
+  .body { padding: 1.1rem 1.4rem 1.4rem; }
+  .body > :first-child { margin-top: 0; }
+  .body h3 { font-size: 1.02rem; margin: 1.5rem 0 .5rem; }
+  .body p, .body li { color: var(--text); }
+  .body ul, .body ol { padding-left: 1.3rem; }
+  .body li { margin: .3rem 0; }
+  ol.steps { counter-reset: step; list-style: none; padding: 0; margin: .6rem 0; }
+  ol.steps > li { counter-increment: step; position: relative; padding: .1rem 0 .1rem 2.6rem; margin: 0 0 .85rem; }
+  ol.steps > li::before {
+    content: counter(step); position: absolute; left: 0; top: .05rem; width: 1.8rem; height: 1.8rem; border-radius: 50%;
+    border: 2px solid var(--accent); color: var(--accent); font-weight: 700; font-size: .85rem; display: grid; place-items: center;
+  }
+  .ui { font-weight: 600; background: var(--accent-bg); color: var(--accent-2); padding: .05em .4em; border-radius: 5px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  @media (prefers-color-scheme: dark) { .ui { color: var(--accent); } }
+  .back { display: inline-block; margin-top: 1rem; font-size: .9rem; }
+
+  .note { border-radius: 10px; padding: .8rem 1rem; margin: 1rem 0; border-left: 4px solid; }
+  .note p { margin: .2rem 0; }
+  .note > strong:first-child { display: block; margin-bottom: .1rem; }
+  .note.tip { background: var(--info-bg); border-color: var(--info); }
+  .note.warn { background: var(--warn-bg); border-color: var(--warn); }
+  .note.danger { background: var(--critical-bg); border-color: var(--critical); }
+  .note.ok { background: var(--ok-bg); border-color: var(--ok); }
+
+  .checklist { list-style: none; padding: 0 !important; }
+  .checklist li { padding-left: 1.9rem; position: relative; }
+  .checklist li::before {
+    content: ""; position: absolute; left: .1rem; top: .3rem; width: 1.05rem; height: 1.05rem; border: 2px solid var(--accent); border-radius: 4px;
+  }
+
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; margin: .8rem 0; }
+  table { width: 100%; border-collapse: collapse; font-size: .93rem; }
+  th, td { text-align: left; padding: .6rem .8rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--surface-2); color: var(--text-2); font-weight: 600; }
+  tr:last-child td { border-bottom: 0; }
+
+  .badge { display: inline-flex; align-items: center; gap: .35rem; white-space: nowrap; font-size: .82rem; font-weight: 650; padding: .1rem .55rem; border-radius: 999px; }
+  .badge::before { content: ""; width: .55rem; height: .55rem; border-radius: 50%; background: currentColor; }
+  .b-ok { color: var(--ok); background: var(--ok-bg); }
+  .b-info { color: var(--info); background: var(--info-bg); }
+  .b-warn { color: var(--warn); background: var(--warn-bg); }
+  .b-serious { color: var(--serious); background: var(--serious-bg); }
+  .b-critical { color: var(--critical); background: var(--critical-bg); }
+  .b-muted { color: var(--muted); background: var(--muted-bg); }
+  .b-done { color: #3d5a80; background: #e6edf6; }
+  @media (prefers-color-scheme: dark) { .b-done { color: #9fb6d6; background: #1f2b3b; } }
+
+  .download {
+    display: grid; grid-template-columns: auto 1fr; gap: 1rem 1.2rem; align-items: center; padding: 1.1rem 1.2rem; margin: 1rem 0;
+    background: var(--accent-bg); border: 1px solid var(--line); border-radius: var(--radius);
+  }
+  .download .icon { width: 3rem; height: 3rem; border-radius: 12px; background: var(--accent); color: var(--accent-text); display: grid; place-items: center; }
+  .download h3 { margin: 0 0 .2rem; font-size: 1.05rem; }
+  .download p { margin: 0; color: var(--text-2); font-size: .93rem; }
+  .download .actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+  .download .alt { font-size: .9rem; }
+  .dl-form { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 22rem); gap: .8rem 1rem; align-items: start; }
+  .dl-form label { display: flex; flex-direction: column; gap: .3rem; font-weight: 600; font-size: .93rem; }
+  .dl-form select, .dl-form input {
+    font: inherit; font-weight: 400; color: var(--text); background: var(--surface); border: 1px solid var(--line);
+    border-radius: 8px; padding: .6rem .7rem; width: 100%; height: 2.9rem;
+  }
+  .dl-form input { letter-spacing: .08em; }
+  .dl-form .hint { font-weight: 400; color: var(--text-3); font-size: .85rem; }
+  .dl-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+  .dl-actions .btn[disabled] { opacity: .6; cursor: default; }
+  .dl-msg { grid-column: 1 / -1; margin: 0; font-size: .93rem; font-weight: 600; min-height: 1.4em; }
+  .dl-msg.error { color: var(--critical); }
+  .dl-msg.wait { color: var(--warn); }
+  .dl-msg.ok { color: var(--ok); }
+  @media (max-width: 640px) { .dl-form { grid-template-columns: 1fr; } }
+
+  .code-sample { font-family: Consolas, "SF Mono", Menlo, monospace; letter-spacing: .08em; font-weight: 600; background: var(--surface-2); border: 1px dashed var(--line); padding: .1em .45em; border-radius: 6px; overflow-wrap: anywhere; }
+  .table-wrap .code-sample { white-space: nowrap; }
+  .addr { font-family: Consolas, "SF Mono", Menlo, monospace; font-size: 1.15rem; font-weight: 700; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: .4rem .7rem; display: inline-block; max-width: 100%; overflow-wrap: anywhere; }
+
+  footer { color: var(--text-3); font-size: .88rem; padding: 2rem 0 3rem; border-top: 1px solid var(--line); }
+
+  @media (max-width: 640px) {
+    ol.timeline li { grid-template-columns: 1fr; gap: .1rem; }
+    .body { padding: 1rem 1rem 1.2rem; }
+    .download { grid-template-columns: 1fr; }
+    details.part > summary { padding: .9rem; gap: .7rem; }
+  }
+  @media print {
+    body { background: #fff; color: #000; font-size: 11pt; }
+    header.hero { background: none; color: #000; padding: 0 0 1rem; border-bottom: 2px solid #000; }
+    .hero-actions, .toc-tools, .back, .skip, .dl-form { display: none !important; }
+    details.part, .card { box-shadow: none; }
+    details.part { break-inside: auto; }
+    .note, .download, tr, ol.steps > li, ol.timeline li, .role, nav.toc li { break-inside: avoid; }
+    h2, h3, details.part > summary { break-after: avoid; }
+    .toc-head { margin-top: 1.4rem; }
+    a[href^="#"] { text-decoration: none; }
+    .table-wrap { overflow: visible; }
+    table { table-layout: fixed; }
+    th, td { overflow-wrap: anywhere; }
+    .table-wrap .code-sample { white-space: normal; }
+    main { padding-bottom: 0; }
+    footer { break-inside: avoid; padding: .8rem 0 0; }
+    details.part > summary .chev { display: none; }
+    a { color: #000; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#contents">Skip to the guide</a>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">FC Exam Centre · Guide for exam centres</p>
+    <h1>Setting up and running an exam centre</h1>
+    <p class="lead">Everything from preparing the lab to sending the responses: installing FC Exam Centre on the host computers, connecting the exam computers, running each shift, and what to do when something fails. Open only the part you need.</p>
+    <div class="hero-actions">
+      <a class="btn btn-light" href="#download">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Download FC Exam Centre
+      </a>
+      <a class="btn btn-ghost-light" href="#contents">See the steps</a>
+    </div>
+    <p class="small">For Windows 7 SP1 and later · about 7 MB · installed once on each host computer</p>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <h2 class="section-title">Who does what</h2>
+    <div class="roles">
+      <div class="card role">
+        <h3>Main office</h3>
+        <p>Sets up the centre, its candidates and shifts. Gives the centre its setup code and the download code once, sends each day’s exam file, gives out start codes, and receives the responses.</p>
+      </div>
+      <div class="card role">
+        <h3>Server admin at the centre</h3>
+        <p>Installs FC Exam Centre on the host computers, opens each day’s exam file, unlocks each shift and watches the monitor in the server room.</p>
+      </div>
+      <div class="card role">
+        <h3>Lab staff and invigilators</h3>
+        <p>Connect the exam computers once, help candidates sign in, and act on alerts: a computer that stopped, a candidate who needs to move.</p>
+      </div>
+    </div>
+
+    <h2 class="section-title">The exam day at a glance</h2>
+    <ol class="timeline">
+      <li class="card"><span class="when">A week before</span><span class="what">Prepare the lab and get the setup code and download code from the main office. <a href="#part-1">Part 1</a>, <a href="#part-2">Part 2</a></span></li>
+      <li class="card"><span class="when">A few days before</span><span class="what">Install FC Exam Centre on the main host and any backup hosts, and connect every exam computer once. <a href="#part-3">Parts 3–5</a></span></li>
+      <li class="card"><span class="when">The day before</span><span class="what">Open the day’s exam file when it arrives and check the clock and the computers. <a href="#part-6">Part 6</a></span></li>
+      <li class="card"><span class="when">Before each shift</span><span class="what">Type the shift’s start code when the main office gives it (it unlocks by itself with internet). <a href="#part-7">Part 7</a></span></li>
+      <li class="card"><span class="when">During the shift</span><span class="what">Candidates sign in on any computer. Watch the monitor and act on alerts. <a href="#part-8">Parts 8–10</a></span></li>
+      <li class="card"><span class="when">After the last shift</span><span class="what">Check that everyone submitted, then send the response file, unless it went by itself. <a href="#part-11">Parts 11–12</a></span></li>
+    </ol>
+
+    <div class="toc-head" id="contents">
+      <h2>Steps</h2>
+      <div class="toc-tools">
+        <button type="button" class="btn btn-plain" id="open-all">Open all parts</button>
+        <button type="button" class="btn btn-plain" id="close-all">Close all parts</button>
+        <button type="button" class="btn btn-plain" id="print">Print the guide</button>
+      </div>
+    </div>
+    <nav class="toc" aria-label="Parts of the guide">
+      <ol>
+        <li class="group-label">Before the exam day</li>
+        <li><a href="#part-1"><span class="n">1</span><span><span class="t">Prepare the lab</span><span class="m">Host computers, exam computers, network</span></span></a></li>
+        <li><a href="#part-2"><span class="n">2</span><span><span class="t">What the main office gives you</span><span class="m">Codes, files, and the main office checklist</span></span></a></li>
+        <li><a href="#part-3"><span class="n">3</span><span><span class="t">Install on the main host</span><span class="m">Download, install, set up · one or more organisations</span></span></a></li>
+        <li><a href="#part-4"><span class="n">4</span><span><span class="t">Add backup hosts</span><span class="m">Recommended · nothing is lost if a host fails</span></span></a></li>
+        <li><a href="#part-5"><span class="n">5</span><span><span class="t">Connect the exam computers</span><span class="m">Once per computer · nothing to install</span></span></a></li>
+        <li class="group-label">On the exam day</li>
+        <li><a href="#part-6"><span class="n">6</span><span><span class="t">Open the day’s exam file</span><span class="m">And check the clock</span></span></a></li>
+        <li><a href="#part-7"><span class="n">7</span><span><span class="t">Start a shift</span><span class="m">The start code</span></span></a></li>
+        <li><a href="#part-8"><span class="n">8</span><span><span class="t">Candidates sign in and write</span><span class="m">What candidates see</span></span></a></li>
+        <li><a href="#part-9"><span class="n">9</span><span><span class="t">Watch the monitor</span><span class="m">Computers, candidates, alerts</span></span></a></li>
+        <li><a href="#part-10"><span class="n">10</span><span><span class="t">When something fails</span><span class="m">Computer, network, host, power</span></span></a></li>
+        <li class="group-label">After the exam</li>
+        <li><a href="#part-11"><span class="n">11</span><span><span class="t">End a shift and the day</span><span class="m">Submissions, next shift</span></span></a></li>
+        <li><a href="#part-12"><span class="n">12</span><span><span class="t">Send the responses</span><span class="m">Automatic online · or the response file</span></span></a></li>
+        <li><a href="#part-13"><span class="n">13</span><span><span class="t">Questions and problems</span><span class="m">Troubleshooting, updates, removing</span></span></a></li>
+      </ol>
+    </nav>
+
+    <h2 class="section-title" style="margin-top:2.4rem">Before the exam day</h2>
+
+    <!-- 1 -->
+    <details class="part" id="part-1">
+      <summary><span class="n">1</span><span class="titles"><h2>Prepare the lab</h2><span class="meta">Host computers, exam computers and the network</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></summary>
+      <div class="body">
+        <p>The exam runs inside the centre’s own network. One computer, the <strong>main host</strong>, serves the exam to the exam computers and keeps every answer. One or more <strong>backup hosts</strong> keep a full copy and take over if the main host fails. The internet isn’t needed during the exam.</p>
+
+        <h3>Host computers (the main host and any backups)</h3>
+        <ul class="checklist">
+          <li>Windows 7 SP1 or later, 32-bit or 64-bit.</li>
+          <li>At least 2 GB of memory (4 GB recommended) and 20 GB of free disk space.</li>
+          <li>Connected to the lab’s network <strong>by cable</strong>, not Wi-Fi.</li>
+          <li>On a UPS (power backup), together with the network switch.</li>
+          <li>Its <strong>network address stays fixed</strong>: the installer sees to it (<a href="#part-3">Part 3</a>). If the centre’s router hands out addresses, ask the network person to reserve the host’s address on the router too.</li>
+          <li>Google Chrome, Microsoft Edge or Mozilla Firefox installed, to show the monitor. On Windows 7 that’s Chrome 109 or Firefox 115 ESR. Internet Explorer can’t show it.</li>
+          <li><strong>No disk-reset software</strong> such as Deep Freeze or Reboot Restore on the host computers. They would wipe the exam records at every restart.</li>
+          <li>Internet is optional. With it, shifts unlock by themselves and responses reach the main office by themselves.</li>
+        </ul>
+
+        <h3>Exam computers</h3>
+        <ul class="checklist">
+          <li>Chrome 109 or later, Edge 109 or later, or Firefox 115 or later. Nothing else needs installing.</li>
+          <li>On the same network as the host computers, preferably by cable.</li>
+          <li>Set not to sleep or start a screen saver during the exam.</li>
+          <li>A few spare computers (about one in ten), ready for a candidate whose computer fails.</li>
+        </ul>
+
+        <h3>Network</h3>
+        <ul>
+          <li>Every computer on the same network, through switches. A router isn’t needed for the exam itself.</li>
+          <li>If the computers run security software with its own firewall, allow FC Exam Centre on the host computers. The installer sets up the Windows firewall by itself.</li>
+        </ul>
+        <div class="note tip"><strong>How big?</strong><p>One host serves up to 500 exam computers, and the exams of several organisations at once. A backup host is strongly recommended for any centre: without one, a failed host disk is the only thing that could lose answers.</p></div>
+        <a class="back" href="#contents">Back to the steps</a>
+      </div>
+    </details>
+
+    <!-- 2 -->
+    <details class="part" id="part-2">
+      <summary><span class="n">2</span><span class="titles"><h2>What the main office gives you</h2><span class="meta">Codes, files, and the main office’s own checklist</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></summary>
+      <div class="body">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">What</th><th scope="col">Looks like</th><th scope="col">When</th><th scope="col">Used for</th></tr></thead>
+            <tbody>
+              <tr><td>Setup code</td><td><span class="code-sample">DEL01-K7Q2M-9XHRT-4WZPA-3NCVE</span><br><span class="meta">The centre code, then 20 letters and numbers</span></td><td>Once, for each organisation holding exams at the centre</td><td>Setting up the organisation’s exam on each host computer. Only its files open with it. <strong>Keep it private.</strong></td></tr>
+              <tr><td>Download code</td><td><span class="code-sample">••••••••</span></td><td>Once</td><td>Downloading the installer from this page (<a href="#download">download</a>)</td></tr>
+              <tr><td>The installer</td><td><code>FCExamCentre-32bit.exe</code></td><td>Once</td><td>Installing on the host computers. The same program for every centre and organisation.</td></tr>
+              <tr><td>The exam file</td><td><code>CO-01_DEL01_2026-12-02.fctest</code></td><td>Each exam day, a day or two before</td><td>Everything for the day: candidates, shifts and papers, locked</td></tr>
+              <tr><td>Start code</td><td><span class="code-sample">8MXQ4-TR2KD</span><br><span class="meta">10 letters and numbers</span></td><td>Minutes before each shift, by phone or message</td><td>Unlocking the shift’s paper. With internet on the host, it arrives by itself.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The exam file is locked. It opens only on hosts set up with that organisation’s setup code for your centre, and each paper stays locked until its start code. Sending it by email or on a pen drive is safe.</p>
+
+        <h3>The main office’s checklist</h3>
+        <ol class="steps">
+          <li>Set up the centre, with its code, labs and seats.</li>
+          <li>Schedule each test in its shifts and publish it.</li>
+          <li>Allocate candidates to the centre for the exam date.</li>
+          <li>Give the centre its setup code (the centre code, then 20 letters and numbers) and the download code, once, to the person who installs the hosts.</li>
+          <li>A day or two before each exam day, send the centre its exam file (<code>.fctest</code>).</li>
+          <li>Minutes before each shift, give its start code to the centre, unless the centre’s host is online.</li>
+          <li>After the exam, receive the responses: they arrive by themselves from online centres; otherwise upload the centre’s response file (<code>.fcres</code>) in the admin.</li>
+        </ol>
+        <a class="back" href="#contents">Back to the steps</a>
+      </div>
+    </details>
+
+    <!-- 3 -->
+    <details class="part" id="part-3">
+      <summary><span class="n">3</span><span class="titles"><h2>Install on the main host</h2><span class="meta">Download, install and set up · one or more organisations · about 10 minutes</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></summary>
+      <div class="body">
+        <div class="download" id="download">
+          <span class="icon"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div>
+            <h3>FC Exam Centre for Windows</h3>
+            <p>Windows 7 SP1 and later, 32-bit and 64-bit · about 7 MB · one program for every centre</p>
+          </div>
+          <form class="dl-form" id="dl-form" novalidate>
+            <label for="dl-code">Download code
+              <input id="dl-code" type="password" autocomplete="off" spellcheck="false" maxlength="40" required>
+              <span class="hint">From the main office.</span>
+            </label>
+            <div class="dl-actions">
+              <button type="submit" class="btn btn-primary">Download FC Exam Centre</button>
+            </div>
+            <p class="dl-msg" id="dl-msg" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <ol class="steps">
+          <li>On the computer that will be the <strong>main host</strong>, type the download code above and choose <span class="ui">Download FC Exam Centre</span>. Or download it elsewhere and copy it there on a pen drive. The same program goes on every host.</li>
+          <li>Double-click <code>FCExamCentre-32bit.exe</code>.
+            <ul>
+              <li>Windows asks <span class="ui">Do you want to allow this app to make changes?</span> Choose <span class="ui">Yes</span>. Installing needs an administrator account.</li>
+              <li>If Windows says <span class="ui">Windows protected your PC</span>, choose <span class="ui">More info</span>, then <span class="ui">Run anyway</span>. On Windows 7 a security warning may ask to <span class="ui">Run</span>.</li>
+            </ul>
+          </li>
+          <li>It installs by itself, in a few seconds:
+            <ul>
+              <li>the program, in <code>C:\Program Files\FC Exam Centre</code>;</li>
+              <li>a background service that starts with Windows and restarts itself if it ever stops;</li>
+              <li>the firewall rule;</li>
+              <li>double-clicking <code>.fctest</code> files;</li>
+              <li>an <strong>Exam Centre Monitor</strong> shortcut on the desktop and in the Start menu.</li>
+            </ul>
+            <strong>It keeps this computer’s network address fixed.</strong> If the computer was getting its address automatically from the router, the installer keeps that same address for good. The network may drop for a few seconds while it does. The exam records go in <code>C:\ProgramData\FC Exam Centre</code>, which only administrators can open.
+          </li>
+          <li>The browser opens this computer’s home page, <span class="ui">Exams on this computer</span>. Under <span class="ui">Add an organisation’s exam</span>:
+            <ul>
+              <li><span class="ui">Setup code</span>: from the main office, such as <span class="code-sample">DEL01-K7Q2M-9XHRT-4WZPA-3NCVE</span>. It holds the centre code too. Dashes, spaces and capitals don’t matter.</li>
+              <li><span class="ui">This computer is</span>: choose <strong>The main host</strong>.</li>
+              <li><span class="ui">Name of this computer</span>: how staff will see it, such as “Server room host”.</li>
+            </ul>
+            Then choose <span class="ui">Add</span>.
+          </li>
+          <li>The organisation’s exam appears with its own address under <span class="ui">Exam computers open</span>, such as <span class="addr">http://192.168.1.10:8001</span>. Write it down: you’ll type it on that organisation’s exam computers.</li>
+          <li>Choose <span class="ui">Open the monitor</span>. It asks for today’s exam file. If you have it, see <a href="#part-6">Part 6</a>; if not, you can close the browser. The service keeps running.</li>
+        </ol>
+
+        <h3>More than one organisation at the centre</h3>
+        <p>When several organisations hold exams at the centre, even in the same shift, each one runs separately on the same host: its own setup code, exam file, records, monitor, backups and response file. On the home page, choose <span class="ui">Add an organisation’s exam</span> again with the other organisation’s setup code. Each gets its own address, differing in one digit:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Organisation</th><th scope="col">Its exam computers open</th></tr></thead>
+            <tbody>
+              <tr><td>The first one added</td><td><span class="mono">http://192.168.1.10:8001</span></td></tr>
+              <tr><td>The second</td><td><span class="mono">http://192.168.1.10:8002</span></td></tr>
+              <tr><td>The third, and so on</td><td><span class="mono">http://192.168.1.10:8003</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>A candidate can sign in only at their own organisation’s address. If a setup code was mistyped, the exam can be removed from the home page until its exam file has been opened.</p>
+        <div class="note tip"><strong>Opening the monitor later</strong><p>Double-click <strong>Exam Centre Monitor</strong> on the desktop. With one organisation it opens its monitor; with several, the home page lists them. The monitor opens only on the host computers themselves, never on an exam computer.</p></div>
+        <div class="note warn"><strong>If a message says the monitor needs Chrome, Edge or Firefox</strong><p>Install Chrome 109 or Firefox 115 ESR (the last versions for Windows 7), then open the shortcut again.</p></div>
+        <a class="back" href="#contents">Back to the steps</a>
+      </div>
+    </details>
+
+    <!-- 4 -->
+    <details class="part" id="part-4">
+      <summary><span class="n">4</span><span class="titles"><h2>Add backup hosts</h2><span class="meta">Recommended · each backup holds a full copy of everything</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></summary>
+      <div class="body">
+        <p>A backup host keeps a live copy of every sign-in, answer and event. When a backup is connected, an answer counts as saved only once both hosts hold it. If the main host fails, the exam computers carry on with the backup by themselves, and nothing is lost. You can add more than one.</p>
+        <ol class="steps">
+          <li>On another computer on the same network (prepared as in <a href="#part-1">Part 1</a>), run the same installer, as in <a href="#part-3">Part 3</a>.</li>
+          <li>On its home page, add the organisation’s exam with the <strong>same</strong> setup code, choose <strong>A backup host</strong>, and a name such as “Backup 1”. With several organisations, add each one the same way.</li>
+          <li>The backup finds the main host on the network by itself and takes the day’s exam file from it. You don’t open the file on a backup.</li>
+          <li>On the main host’s monitor, open <span class="ui">Hosts and clock</span>. Every host should show <span class="badge b-ok">Connected, up to date</span>.</li>
+        </ol>
+        <div class="note tip"><strong>If the hosts don’t find each other</strong><p>Some networks block computers from announcing themselves. On the backup’s monitor, open <span class="ui">Hosts and clock</span> and type the main host’s address for that organisation, such as <span class="mono">192.168.1.10:8001</span>, under <span class="ui">Add a host by its address</span>.</p></div>
+        <div class="note warn"><strong>Keep backups switched on and connected for the whole exam day</strong><p>If a backup goes off, the monitor shows an alert, and the main host carries on by itself.</p></div>
+        <a class="back" href="#contents">Back to the steps</a>
+      </div>
+    </details>
+
+    <!-- 5 -->
+    <details class="part" id="part-5">
+      <summary><span class="n">5</span><span class="titles"><h2>Connect the exam computers</h2><span class="meta">Once per computer · nothing to install</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></summary>
+      <div class="body">
+        <ol class="steps">
+          <li>On the exam computer, open Chrome, Edge or Firefox.</li>
+          <li>Type the organisation’s address in the address bar, exactly as the home page or the monitor shows it, such as <span class="addr">http://192.168.1.10:8001</span>, with the number after the colon.</li>
+          <li>The exam’s sign-in page opens, with the computer’s name at the top. A computer is named after its network address: 192.168.1.23 is <strong>PC-023</strong>. The computer remembers its name.</li>
+          <li>Leave the page open, or add it as a bookmark for the exam day.</li>
+        </ol>
+        <p>On the monitor’s <span class="ui">Computers</span> page, each connected computer appears as <span class="badge b-muted">Free</span>.</p>
+        <div class="note tip"><strong>No computer is assigned beforehand</strong><p>Any candidate can sit at any of their organisation’s computers. The computer becomes theirs when they sign in. With several organisations, set each computer to its organisation’s address for the day.</p></div>
+        <div class="note"><strong>Before the day’s file is opened</strong><p>The page says “This computer is connected to the exam centre” and checks again every 15 seconds. The sign-in page appears once the main host has today’s file.</p></div>
+        <a class="back" href="#contents">Back to the steps</a>
+      </div>
+    </details>
+
+    <h2 class="section-title">On the exam day</h2>
+
+    <!-- 6 -->
+    <details class="part" id="part-6">
+      <summary><span class="n">6</span><span class="titles"><h2>Open the day’s exam file</h2><span class="meta">On the main host · and check the clock</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></summary>
+      <div class="body">
+        <ol class="steps">
+          <li>Copy the exam file from the main office, such as <code>CO-01_DEL01_2026-12-02.fctest</code>, to the main host.</li>
+          <li>Double-click it. It goes to its own organisation’s exam by itself, and that monitor opens with the day: the centre, the date, the shifts with <span class="badge b-serious">Paper locked</span>, and the candidates. You can also drop the file onto the monitor’s <span class="ui">Open today’s exam file</span> page.</li>
+          <li>Backup hosts take the file from the main host by themselves within a few seconds.</li>
+          <li>Check the <strong>centre time</strong> at the top right of the monitor. Shifts open and close by this clock (Indian Standard Time).
+            <ul>
+              <li>If it’s wrong, open <span class="ui">Hosts and clock</span>, type the correct time under <span class="ui">Correct time</span> (such as 09:41), and choose <span class="ui">Set the clock</span>. Every host follows.</li>
+              <li>Exam computers’ own clocks don’t matter: every candidate’s time comes from the host.</li>
+            </ul>
+          </li>
+          <li>Open the <span class="ui">Candidates</span> page and check that today’s candidates are all there.</li>
+        </ol>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">If the monitor says</th><th scope="col">Do this</th></tr></thead>
+            <tbody>
+              <tr><td>This file is for another centre</td><td>Ask the main office for your centre’s file.</td></tr>
+              <tr><td>This file doesn’t match the setup code typed on this computer</td><td>Check the setup code with the main office.</td></tr>
+              <tr><td>No exam on this computer is for this file’s centre</td><td>Add the organisation’s exam on the home page with its setup code first.</td></tr>
+              <tr><td>This file has been changed or didn’t come from the main office</td><td>Don’t use it. Ask the main office for a new one.</td></tr>
+              <tr><td>This computer’s date doesn’t match the exam file</td><td>Correct the clock as above, or ask whether you have the right day’s file.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note tip"><strong>A newer file for the same day</strong><p>If the main office sends a corrected file (for example, a candidate added), open it the same way. It replaces the earlier one and keeps everything already recorded.</p></div>
+        <a class="back" href="#contents">Back to the steps</a>
+      </div>
+    </details>
+
+    <!-- 7 -->
+    <details class="part" id="part-7">
+      <summary><span class="n">7</span><span class="titles"><h2>Start a shift</h2><span class="meta">Unlock the paper with the start code</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></summary>
+      <div class="body">
+        <p>Each shift’s paper stays locked until its start code is entered. Fifteen minutes before the shift, the monitor shows the alert <span class="badge b-warn">Shift 1 starts at 10:00</span>.</p>
+        <ol class="steps">
+          <li>The main office gives the start code minutes before the shift, such as <span class="code-sample">8MXQ4-TR2KD</span>.</li>
+          <li>On the monitor’s <span class="ui">Overview</span>, find the shift and type the code in its <span class="ui">Start code</span> box. Dashes and capitals don’t matter. Choose <span class="ui">Unlock</span>.</li>
+          <li>The shift shows <span class="badge b-ok">Paper unlocked at 09:55</span> on every host.</li>
+        </ol>
+        <div class="note ok"><strong>With internet on the host</strong><p>The shift unlocks by itself when the main office releases its code. The monitor then says “(online)”. Keep the code to hand anyway, in case the connection drops.</p></div>
+        <ul>
+          <li><strong>Candidates can sign in from the shift’s start time.</strong> Before that they see “Your test opens at 10:00. Please sign in then.”</li>
+          <li><strong>If the paper is still locked at the start time,</strong> candidates see “Your test hasn’t been unlocked yet. Please wait for the invigilator.” The monitor shows <span class="badge b-critical">Act now</span>.</li>
+          <li><strong>A wrong code</strong> is refused with “That start code doesn’t match”. Check it with the main office. After 10 tries in a minute, wait a minute.</li>
+          <li><strong>Late entry</strong> closes at the time set for the shift. Ten minutes before, the monitor says how many candidates haven’t signed in yet.</li>
+          <li><strong>Later shifts of the same test</strong> use the same paper, so once it’s unlocked they show “unlocked with Shift 1”.</li>
+        </ul>
+        <a class="back" href="#contents">Back to the steps</a>
+      </div>
+    </details>
+
+    <!-- 8 -->
+    <details class="part" id="part-8">
+      <summary><span class="n">8</span><span class="titles"><h2>Candidates sign in and write</h2><span class="meta">What candidates see, and how to help them</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></summary>
+      <div class="body">
+        <ol class="steps">
+          <li>The candidate sits at any free computer and signs in with their <strong>enrolment number and password</strong>. The exam goes to full screen.</li>
+          <li>They read the instructions, choose their language and category, tick the declaration, and choose <span class="ui">I am ready to begin</span>.</li>
+          <li>They answer with <span class="ui">Save &amp; Next</span>. Every saved answer is on the host’s disk, and the backup’s, within a fraction of a second.</li>
+          <li>They finish with <span class="ui">Submit</span>. When the time runs out, the test is submitted by itself. Full screen ends after submitting.</li>
+        </ol>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">The candidate sees</th><th scope="col">Why, and what to do</th></tr></thead>
+            <tbody>
+              <tr><td>Invalid enrollment number or password</td><td>A typing mistake. After 5 wrong passwords, signing in is blocked for 15 minutes; the monitor shows it.</td></tr>
+              <tr><td>This enrolment number isn’t on this centre’s list for today</td><td>The candidate may be at the wrong centre, or on the wrong day. Check their admit card; the monitor shows the number tried.</td></tr>
+              <tr><td>Your test opens at 10:00</td><td>Too early: they sign in at the shift’s start.</td></tr>
+              <tr><td>Your test hasn’t been unlocked yet</td><td>Enter the shift’s start code (<a href="#part-7">Part 7</a>).</td></tr>
+              <tr><td>The exam app is locked</td><td>The candidate left the exam screen 3 times. They sign in again with you present and carry on where they were.</td></tr>
+              <tr><td>You have signed in on another computer</td><td>The same candidate signed in somewhere else. Only the latest computer stays signed in.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <a class="back" href="#contents">Back to the steps</a>
+      </div>
+    </details>
+
+    <!-- 9 -->
+    <details class="part" id="part-9">
+      <summary><span class="n">9</span><span class="titles"><h2>Watch the monitor</h2><span class="meta">Every computer and candidate, live, with alerts</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></summary>
+      <div class="body">
+        <h3>The pages</h3>
+        <ul>
+          <li><span class="ui">Overview</span>: candidates expected, writing, submitted, signed in but not started, and not yet arrived; the number needing attention; each shift and its paper; progress per test.</li>
+          <li><span class="ui">Computers</span>: a tile for every exam computer, with its candidate, answers given and time left. Filter by status, or search by computer, name or enrolment number.</li>
+          <li><span class="ui">Candidates</span>: everyone on today’s list. Choose a candidate to see their photo, computer, times and what happened, such as leaving the screen or moving computers.</li>
+          <li><span class="ui">Alerts</span>: what needs you now, and what’s been dealt with. Urgent alerts sound a chime; switch it with <span class="ui">Sound on</span>/<span class="ui">Sound off</span>. Choose <span class="ui">Dealt with</span> when handled; every host sees it.</li>
+          <li><span class="ui">End of day</span> and <span class="ui">Hosts and clock</span>: see <a href="#part-12">Part 12</a> and <a href="#part-6">Part 6</a>.</li>
+        </ul>
+
+        <h3>Statuses</h3>
+        <div class="table-wrap">
+          <table>
+            <tbody>
+              <tr><td><span class="badge b-ok">Writing</span></td><td>Sitting the test; the computer is reporting.</td></tr>
+              <tr><td><span class="badge b-critical">Not responding</span></td><td>The computer has said nothing for 90 seconds while its candidate was writing.</td></tr>
+              <tr><td><span class="badge b-serious">Locked</span></td><td>The exam app locked after the candidate left the exam screen too often.</td></tr>
+              <tr><td><span class="badge b-info">Signed in</span></td><td>Signed in, reading the instructions, not started yet.</td></tr>
+              <tr><td><span class="badge b-done">Submitted</span></td><td>Finished.</td></tr>
+              <tr><td><span class="badge b-muted">Not arrived</span> / <span class="badge b-muted">Free</span></td><td>A candidate who hasn’t signed in yet / a computer with no candidate.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Alerts and what to do</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Alert</th><th scope="col">What to do</th></tr></thead>
+            <tbody>
+              <tr><td><span class="badge b-critical">Act now</span> PC-012 has stopped responding</td><td>Go to the computer. If it has failed, seat the candidate at a free computer to sign in again (<a href="#part-10">Part 10</a>). Their answers are saved, and their clock is paused.</td></tr>
+              <tr><td><span class="badge b-critical">Act now</span> Shift 1 has started but its paper is locked</td><td>Enter the start code (<a href="#part-7">Part 7</a>).</td></tr>
+              <tr><td><span class="badge b-serious">Needs attention</span> The exam app locked on PC-012</td><td>The candidate signs in again with you present.</td></tr>
+              <tr><td><span class="badge b-critical">Act now</span> Another computer is using this host’s address</td><td>Something else on the network took the host’s address. Find that computer and change its address, or ask the network person; then restart the host.</td></tr>
+              <tr><td><span class="badge b-serious">Needs attention</span> Backup host isn’t connected</td><td>Check that the other host is on and its network cable is in. This host carries on by itself.</td></tr>
+              <tr><td><span class="badge b-warn">Check</span> Left the exam screen (2 of 3)</td><td>Remind the candidate: one more time and the exam app locks.</td></tr>
+              <tr><td><span class="badge b-warn">Check</span> … can’t sign in for now</td><td>5 wrong passwords: signing in is blocked for 15 minutes. Check the password with the main office if needed.</td></tr>
+              <tr><td><span class="badge b-warn">Check</span> This computer is running out of space</td><td>Free up disk space on that host.</td></tr>
+              <tr><td><span class="badge b-warn">Check</span> Send the responses to the main office</td><td>The day is over and the host is offline: see <a href="#part-12">Part 12</a>.</td></tr>
+              <tr><td><span class="badge b-info">For information</span> … moved to PC-007</td><td>A candidate carried on at another computer. Nothing to do.</td></tr>
+              <tr><td><span class="badge b-info">For information</span> Enrolment number … isn’t on today’s list</td><td>Someone tried to sign in who isn’t expected today.</td></tr>
+              <tr><td><span class="badge b-info">For information</span> Late entry closes at 10:30</td><td>Some candidates haven’t signed in yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Where the monitor opens</h3>
+        <p>Only on the host computers, from the <strong>Exam Centre Monitor</strong> shortcut. Exam computers and any other computer on the network can’t open it. With several organisations, the <span class="ui">Other exams on this computer</span> button at the top switches between their monitors.</p>
+        <a class="back" href="#contents">Back to the steps</a>
+      </div>
+    </details>
+
+    <!-- 10 -->
+    <details class="part" id="part-10">
+      <summary><span class="n">10</span><span class="titles"><h2>When something fails</h2><span class="meta">An exam computer, the network, a host, or the power</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></summary>
+      <div class="body">
+        <div class="note ok"><strong>Nothing a candidate saved is lost</strong><p>Every answer is on the host’s disk, and on the backup host’s, before the candidate’s computer is told it’s saved. Time while a computer is off isn’t charged to the candidate beyond 90 seconds.</p></div>
+
+        <h3>An exam computer stops or freezes</h3>
+        <ol class="steps">
+          <li>The monitor shows <span class="badge b-critical">Not responding</span> for that computer within about 90 seconds.</li>
+          <li>Seat the candidate at a free computer (or the same one once restarted), and they sign in again. They may need to choose their category again and press <span class="ui">I am ready to begin</span>.</li>
+          <li>They carry on at the same question with all their answers and their time. The monitor notes the move.</li>
+        </ol>
+
+        <h3>An exam computer loses the network</h3>
+        <p>The candidate can keep answering. Answers that couldn’t be sent are kept on that computer, even if it’s restarted. They’re sent as soon as it’s connected again. Reconnect the cable, or move the candidate as above if it can’t be fixed quickly.</p>
+
+        <h3>The main host fails</h3>
+        <ul>
+          <li><strong>With a backup host:</strong> the exam computers carry on with the backup by themselves, and candidates notice nothing. Fix and restart the main host when you can. It copies everything it missed from the backup by itself.
+            <br>If an exam computer has to be reloaded while the main host is off, open the <strong>backup host’s</strong> address on it and the candidate signs in again.</li>
+          <li><strong>Without a backup host:</strong> switch the host back on. FC Exam Centre starts by itself with Windows, with everything saved up to the moment it stopped. Exam computers carry on when it’s back, and send anything they held.</li>
+        </ul>
+
+        <h3>A power cut at the centre</h3>
+        <ol class="steps">
+          <li>Switch on the network switch and the host computers first, then the exam computers.</li>
+          <li>Candidates sign in again and carry on where they were. Time while the computers were off isn’t charged beyond 90 seconds.</li>
+        </ol>
+        <div class="note danger"><strong>Never, on an exam day</strong><p>Never delete <code>C:\ProgramData\FC Exam Centre</code>, restore a host from a backup image, reinstall Windows on it, or run disk-reset software. Those records are the only copy until the main office has them.</p></div>
+        <a class="back" href="#contents">Back to the steps</a>
+      </div>
+    </details>
+
+    <h2 class="section-title">After the exam</h2>
+
+    <!-- 11 -->
+    <details class="part" id="part-11">
+      <summary><span class="n">11</span><span class="titles"><h2>End a shift and the day</h2><span class="meta">Check submissions · the next shift</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></summary>
+      <div class="body">
+        <ol class="steps">
+          <li>At the end of the shift, check the <span class="ui">Overview</span>: everyone who came should be <span class="badge b-done">Submitted</span>. When the time runs out the exam app submits by itself.</li>
+          <li>If someone is still <span class="badge b-critical">Not responding</span> or <span class="badge b-serious">Locked</span>, open their name on <span class="ui">Candidates</span> and help them finish at a working computer.</li>
+          <li>Candidates see a summary of their attempt and may be asked for feedback. They leave when the invigilator allows.</li>
+          <li>For the <strong>next shift</strong>, start again from <a href="#part-7">Part 7</a>. Free computers are ready for the next candidates as they are.</li>
+        </ol>
+        <p>The <span class="ui">End of day</span> page shows how many submitted, how many are still at a computer, and who didn’t come.</p>
+        <a class="back" href="#contents">Back to the steps</a>
+      </div>
+    </details>
+
+    <!-- 12 -->
+    <details class="part" id="part-12">
+      <summary><span class="n">12</span><span class="titles"><h2>Send the responses</h2><span class="meta">By themselves with internet · otherwise the response file</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></summary>
+      <div class="body">
+        <h3>With internet on the host</h3>
+        <p>Every answer and event goes to the main office as it happens. On <span class="ui">End of day</span>, the monitor says “every record has reached the main office. Nothing more to do.”</p>
+
+        <h3>Without internet</h3>
+        <ol class="steps">
+          <li>After the last candidate has submitted, open <span class="ui">End of day</span> on the main host’s monitor (a backup’s works too).</li>
+          <li>Choose <span class="ui">Download the response file (.fcres)</span>. It saves a file such as <code>DEL01_2026-12-02_responses_1705.fcres</code>.</li>
+          <li>Send it to the main office by email, a shared drive or a pen drive. The main office uploads it in the admin.</li>
+          <li>Keep your copy, and leave the host’s records as they are, until the main office confirms they have everything.</li>
+        </ol>
+        <div class="note tip"><strong>About the response file</strong><p>It holds every answer, sign-in and event recorded at the centre, from every host. It’s locked: only the main office can open it, and any change to it shows. Sending it twice, or after some of it went online, is safe: nothing is counted twice.</p><p>A large centre’s file can be too big for email; use a pen drive or a shared drive then.</p></div>
+        <a class="back" href="#contents">Back to the steps</a>
+      </div>
+    </details>
+
+    <!-- 13 -->
+    <details class="part" id="part-13">
+      <summary><span class="n">13</span><span class="titles"><h2>Questions and problems</h2><span class="meta">Troubleshooting, updating and removing the program</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></summary>
+      <div class="body">
+        <h3>An exam computer can’t open the address</h3>
+        <ul>
+          <li>Check it’s on the same network as the host, and its cable is in.</li>
+          <li>Type the address exactly as the home page or <span class="ui">Hosts and clock</span> shows it, starting with <code>http://</code> and ending with the number after the colon, such as <code>:8001</code>.</li>
+          <li>Check the host is on, and its own monitor opens.</li>
+          <li>If security software runs on the host, allow FC Exam Centre in it.</li>
+        </ul>
+
+        <h3>The page says “The exam isn’t ready on this computer yet”</h3>
+        <p>The host hasn’t opened today’s exam file yet (<a href="#part-6">Part 6</a>).</p>
+
+        <h3>The monitor doesn’t open</h3>
+        <ul>
+          <li>Use the <strong>Exam Centre Monitor</strong> shortcut on the host’s desktop.</li>
+          <li>Wait a minute after switching the host on; the service starts with Windows.</li>
+          <li>If it still doesn’t open, restart the host.</li>
+        </ul>
+
+        <h3>The exam page looks wrong or doesn’t load</h3>
+        <p>The browser may be too old, or be Internet Explorer. Use Chrome 109 or later, Edge 109 or later, or Firefox 115 or later.</p>
+
+        <h3>The hosts don’t see each other</h3>
+        <p>Add the main host by its address on the backup’s <span class="ui">Hosts and clock</span> page (<a href="#part-4">Part 4</a>). Check that both are on the same network.</p>
+
+        <h3>The start code doesn’t work</h3>
+        <p>Check you’re typing it in the right shift’s box and that it has 10 letters and numbers. Confirm it with the main office: each shift has its own code.</p>
+
+        <h3>The host’s address changed or clashes</h3>
+        <p>The installer keeps the host’s address fixed. If the monitor says another computer is using it, or the host isn’t on its usual address, check the network cable, then ask the network person to reserve the address on the router (or keep it out of the range the router hands out).</p>
+
+        <h3>Updating to a new version</h3>
+        <p>Run the new installer on each host, as in <a href="#part-3">Part 3</a>. It replaces the program and keeps the setup and every record. Update outside exam hours.</p>
+
+        <h3>Removing the program</h3>
+        <p>Open the Command Prompt as administrator and run:</p>
+        <p><code>"C:\Program Files\FC Exam Centre\FCExamCentre.exe" uninstall</code></p>
+        <p>It removes the program, its service and shortcuts, and lets the network card get its address automatically again if the installer had fixed it. The exam records in <code>C:\ProgramData\FC Exam Centre</code> are kept. Delete them only when the main office says it has everything.</p>
+        <a class="back" href="#contents">Back to the steps</a>
+      </div>
+    </details>
+
+    <footer>
+      <p>FC Exam Centre · guide for exam centres. Times are Indian Standard Time. For help on the exam day, contact the main office.</p>
+    </footer>
+  </div>
+</main>
+
+<script>
+  (function () {
+    // --- Download: asks for the download code (only to keep down needless downloads). -----------
+    // Put the public link to the installer here.
+    var DOWNLOAD_URL = 'https://REPLACE-WITH-S3-BUCKET.s3.ap-south-1.amazonaws.com/fc-exam-centre/FCExamCentre-32bit.exe';
+    // SHA-256 of 'fc-exam-centre/download/v1:' + the download code; the code itself isn't in the page.
+    var CODE_HASH = 'b827b18d91e8a3862683d9625b8c64672b19a5083660e5954355fbcc7f0e16dc';
+
+    var form = document.getElementById('dl-form');
+    var codeField = document.getElementById('dl-code');
+    var msg = document.getElementById('dl-msg');
+    var wrong = 0;
+    var waitUntil = 0;
+    var opened = false;
+
+    function say(text, kind) {
+      msg.textContent = text;
+      msg.className = 'dl-msg' + (kind ? ' ' + kind : '');
+    }
+    // A small SHA-256, so the check works on any page address (Web Crypto needs https).
+    function sha256(text) {
+      var k = [], h = [], i, j;
+      function frac(x) { return ((x - Math.floor(x)) * 4294967296) >>> 0; }
+      for (var n = 2, count = 0; count < 64; n++) {
+        var prime = true;
+        for (j = 2; j * j <= n; j++) if (n % j === 0) { prime = false; break; }
+        if (prime) { if (count < 8) h[count] = frac(Math.pow(n, 1 / 2)); k[count] = frac(Math.pow(n, 1 / 3)); count++; }
+      }
+      var bytes = unescape(encodeURIComponent(text));
+      var words = [], len = bytes.length;
+      for (i = 0; i < len; i++) words[i >> 2] |= bytes.charCodeAt(i) << (24 - (i % 4) * 8);
+      words[len >> 2] |= 0x80 << (24 - (len % 4) * 8);
+      words[(((len + 8) >> 6) << 4) + 15] = len * 8;
+      function rotr(x, b) { return (x >>> b) | (x << (32 - b)); }
+      for (i = 0; i < words.length; i += 16) {
+        var w = [], a = h.slice(0);
+        for (j = 0; j < 64; j++) {
+          if (j < 16) w[j] = words[i + j] | 0;
+          else {
+            var s0 = rotr(w[j - 15], 7) ^ rotr(w[j - 15], 18) ^ (w[j - 15] >>> 3);
+            var s1 = rotr(w[j - 2], 17) ^ rotr(w[j - 2], 19) ^ (w[j - 2] >>> 10);
+            w[j] = (w[j - 16] + s0 + w[j - 7] + s1) | 0;
+          }
+          var t1 = (a[7] + (rotr(a[4], 6) ^ rotr(a[4], 11) ^ rotr(a[4], 25)) + ((a[4] & a[5]) ^ (~a[4] & a[6])) + k[j] + w[j]) | 0;
+          var t2 = ((rotr(a[0], 2) ^ rotr(a[0], 13) ^ rotr(a[0], 22)) + ((a[0] & a[1]) ^ (a[0] & a[2]) ^ (a[1] & a[2]))) | 0;
+          a = [(t1 + t2) | 0, a[0], a[1], a[2], (a[3] + t1) | 0, a[4], a[5], a[6]];
+        }
+        for (j = 0; j < 8; j++) h[j] = (h[j] + a[j]) | 0;
+      }
+      var hex = '';
+      for (i = 0; i < 8; i++) hex += ('00000000' + (h[i] >>> 0).toString(16)).slice(-8);
+      return hex;
+    }
+    function start() {
+      if (DOWNLOAD_URL.indexOf('REPLACE-WITH') !== -1) {
+        say('The download isn’t available here yet. Ask the main office for the installer.', 'wait');
+        return;
+      }
+      // In a hidden frame, so this page stays open whatever the link returns.
+      var frame = document.getElementById('dl-frame');
+      if (!frame) {
+        frame = document.createElement('iframe');
+        frame.id = 'dl-frame';
+        frame.title = 'Download';
+        frame.hidden = true;
+        document.body.appendChild(frame);
+      }
+      frame.src = DOWNLOAD_URL;
+      msg.className = 'dl-msg ok';
+      msg.textContent = 'Your download is starting. If it doesn’t, ';
+      var direct = document.createElement('a');
+      direct.href = DOWNLOAD_URL;
+      direct.textContent = 'use this link';
+      msg.appendChild(direct);
+      msg.appendChild(document.createTextNode('.'));
+    }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (opened) { start(); return; }
+      var code = codeField.value.trim();
+      if (!code) { say('Type the download code from the main office.', 'error'); codeField.focus(); return; }
+      if (Date.now() < waitUntil) {
+        say('Too many wrong codes. Try again in ' + Math.ceil((waitUntil - Date.now()) / 1000) + ' seconds.', 'error');
+        return;
+      }
+      if (sha256('fc-exam-centre/download/v1:' + code) !== CODE_HASH) {
+        wrong++;
+        if (wrong >= 5) { waitUntil = Date.now() + 30000; wrong = 0; }
+        say('That download code isn’t right. Check it with the main office.', 'error');
+        codeField.select();
+        return;
+      }
+      opened = true;
+      start();
+    });
+
+    // --- Parts: links open them, and they can be opened and closed together. -------------------
+    function partFor(id) {
+      var el = id && document.getElementById(id);
+      while (el && el.tagName !== 'DETAILS') el = el.parentElement;
+      return el;
+    }
+    function openPart(id) {
+      var part = partFor(id);
+      if (part) part.open = true;
+    }
+    function fromHash() {
+      var id = decodeURIComponent(location.hash.slice(1));
+      if (!id) return;
+      openPart(id);
+      var target = document.getElementById(id);
+      if (target) setTimeout(function () { target.scrollIntoView(); }, 0);
+    }
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      if (a) openPart(a.getAttribute('href').slice(1));
+    });
+    window.addEventListener('hashchange', fromHash);
+    fromHash();
+
+    var parts = document.querySelectorAll('details.part');
+    function setAll(open) { for (var j = 0; j < parts.length; j++) parts[j].open = open; }
+    for (var k = 0; k < parts.length; k++) {
+      parts[k].addEventListener('toggle', function (e) {
+        var d = e.target;
+        if (d.open && history.replaceState) history.replaceState(null, '', '#' + d.id);
+      });
+    }
+    document.getElementById('open-all').addEventListener('click', function () { setAll(true); });
+    document.getElementById('close-all').addEventListener('click', function () { setAll(false); });
+
+    // Printing shows every part, then puts things back.
+    var before = [];
+    window.addEventListener('beforeprint', function () {
+      before = [];
+      for (var m = 0; m < parts.length; m++) { before.push(parts[m].open); parts[m].open = true; }
+    });
+    window.addEventListener('afterprint', function () {
+      for (var n = 0; n < parts.length; n++) if (before.length) parts[n].open = before[n];
+    });
+    document.getElementById('print').addEventListener('click', function () { window.print(); });
+  })();
+</script>
+</body>
+</html>
