@@ -3,9 +3,12 @@
   FC Exam Centre — setup guide for exam centres.
   Self-contained: no outside fonts, scripts or images, so it can be attached to any website.
 
-  DOWNLOAD: put the public link to FCExamCentre-32bit.exe in DOWNLOAD_URL (in the <script> at the
-  bottom). The page asks for the download code before downloading; the code itself isn't in the
-  page, only a hash of it (CODE_HASH), so changing the code means changing the hash.
+  DOWNLOAD: FCExamCentre-32bit.exe goes in the same folder as this page (DOWNLOAD_URL in the
+  <script> at the bottom is that file's name). It must be the release build made with the main
+  office's production key (centre_server: OUT=release FC_ISSUER_KEY=… ./build.sh). The page asks
+  for the download code before downloading; the code itself isn't in the page, only a hash of it
+  (CODE_HASH), so changing the code means changing the hash. On GitHub Pages, commit the .exe as a
+  normal file, not with Git LFS (Pages doesn't serve LFS files).
 -->
 <html lang="en-IN">
 <head>
@@ -201,7 +204,6 @@
   .dl-actions .btn[disabled] { opacity: .6; cursor: default; }
   .dl-msg { grid-column: 1 / -1; margin: 0; font-size: .93rem; font-weight: 600; min-height: 1.4em; }
   .dl-msg.error { color: var(--critical); }
-  .dl-msg.wait { color: var(--warn); }
   .dl-msg.ok { color: var(--ok); }
   @media (max-width: 640px) { .dl-form { grid-template-columns: 1fr; } }
 
@@ -264,11 +266,11 @@
     <div class="roles">
       <div class="card role">
         <h3>Main office</h3>
-        <p>Sets up the centre, its candidates and shifts. Gives the centre its setup code and the download code once, sends each day’s exam file, gives out start codes, and receives the responses.</p>
+        <p>Sets up the centre, its candidates and shifts. Gives the centre its setup code and the download code once, sends the exam files, gives out start codes, and receives the responses.</p>
       </div>
       <div class="card role">
         <h3>Server admin at the centre</h3>
-        <p>Installs FC Exam Centre on the host computers, opens each day’s exam file, unlocks each shift and watches the monitor in the server room.</p>
+        <p>Installs FC Exam Centre on the host computers, opens each test’s exam file, unlocks each shift and watches the monitor in the server room.</p>
       </div>
       <div class="card role">
         <h3>Lab staff and invigilators</h3>
@@ -280,7 +282,7 @@
     <ol class="timeline">
       <li class="card"><span class="when">A week before</span><span class="what">Prepare the lab and get the setup code and download code from the main office. <a href="#part-1">Part 1</a>, <a href="#part-2">Part 2</a></span></li>
       <li class="card"><span class="when">A few days before</span><span class="what">Install FC Exam Centre on the main host and any backup hosts, and connect every exam computer once. <a href="#part-3">Parts 3–5</a></span></li>
-      <li class="card"><span class="when">The day before</span><span class="what">Open the day’s exam file when it arrives and check the clock and the computers. <a href="#part-6">Part 6</a></span></li>
+      <li class="card"><span class="when">A few days before</span><span class="what">Open each test’s exam file when it arrives (once: each exam day opens by itself), then check the clock and the computers on the day. <a href="#part-6">Part 6</a></span></li>
       <li class="card"><span class="when">Before each shift</span><span class="what">Type the shift’s start code when the main office gives it (it unlocks by itself with internet). <a href="#part-7">Part 7</a></span></li>
       <li class="card"><span class="when">During the shift</span><span class="what">Candidates sign in on any computer. Watch the monitor and act on alerts. <a href="#part-8">Parts 8–10</a></span></li>
       <li class="card"><span class="when">After the last shift</span><span class="what">Check that everyone submitted, then send the response file, unless it went by itself. <a href="#part-11">Parts 11–12</a></span></li>
@@ -303,7 +305,7 @@
         <li><a href="#part-4"><span class="n">4</span><span><span class="t">Add backup hosts</span><span class="m">Recommended · nothing is lost if a host fails</span></span></a></li>
         <li><a href="#part-5"><span class="n">5</span><span><span class="t">Connect the exam computers</span><span class="m">Once per computer · nothing to install</span></span></a></li>
         <li class="group-label">On the exam day</li>
-        <li><a href="#part-6"><span class="n">6</span><span><span class="t">Open the day’s exam file</span><span class="m">And check the clock</span></span></a></li>
+        <li><a href="#part-6"><span class="n">6</span><span><span class="t">Open the exam files</span><span class="m">One per test · and check the clock</span></span></a></li>
         <li><a href="#part-7"><span class="n">7</span><span><span class="t">Start a shift</span><span class="m">The start code</span></span></a></li>
         <li><a href="#part-8"><span class="n">8</span><span><span class="t">Candidates sign in and write</span><span class="m">What candidates see</span></span></a></li>
         <li><a href="#part-9"><span class="n">9</span><span><span class="t">Watch the monitor</span><span class="m">Computers, candidates, alerts</span></span></a></li>
@@ -364,12 +366,12 @@
               <tr><td>Setup code</td><td><span class="code-sample">DEL01-K7Q2M-9XHRT-4WZPA-3NCVE</span><br><span class="meta">The centre code, then 20 letters and numbers</span></td><td>Once, for each organisation holding exams at the centre</td><td>Setting up the organisation’s exam on each host computer. Only its files open with it. <strong>Keep it private.</strong></td></tr>
               <tr><td>Download code</td><td><span class="code-sample">••••••••</span></td><td>Once</td><td>Downloading the installer from this page (<a href="#download">download</a>)</td></tr>
               <tr><td>The installer</td><td><code>FCExamCentre-32bit.exe</code></td><td>Once</td><td>Installing on the host computers. The same program for every centre and organisation.</td></tr>
-              <tr><td>The exam file</td><td><code>CO-01_DEL01_2026-12-02.fctest</code></td><td>Each exam day, a day or two before</td><td>Everything for the day: candidates, shifts and papers, locked</td></tr>
+              <tr><td>Exam files</td><td><code>CO-01_1914926214.fctest</code><br><span class="meta">Organisation, test code</span></td><td>One for each test, a few days before its first exam date (again if the main office changes it)</td><td>Every date and shift of the test, its paper, and the candidates of every centre in it, locked. Your host reads only your centre’s candidates. Candidates’ photos aren’t in it: a host with internet downloads them.</td></tr>
               <tr><td>Start code</td><td><span class="code-sample">8MXQ4-TR2KD</span><br><span class="meta">10 letters and numbers</span></td><td>Minutes before each shift, by phone or message</td><td>Unlocking the shift’s paper. With internet on the host, it arrives by itself.</td></tr>
             </tbody>
           </table>
         </div>
-        <p>The exam file is locked. It opens only on hosts set up with that organisation’s setup code for your centre, and each paper stays locked until its start code. Sending it by email or on a pen drive is safe.</p>
+        <p>Exam files are locked. Every centre gets the same file for a test, but each centre’s candidates open only with that centre’s setup code, and each paper stays locked until its start code. Sending them by email, a shared link or a pen drive is safe.</p>
 
         <h3>The main office’s checklist</h3>
         <ol class="steps">
@@ -377,7 +379,7 @@
           <li>Schedule each test in its shifts and publish it.</li>
           <li>Allocate candidates to the centre for the exam date.</li>
           <li>Give the centre its setup code (the centre code, then 20 letters and numbers) and the download code, once, to the person who installs the hosts.</li>
-          <li>A day or two before each exam day, send the centre its exam file (<code>.fctest</code>).</li>
+          <li>A few days before a test’s first exam date, send its exam file (<code>.fctest</code>) to every centre in it. On the test’s page in the admin, <span class="ui">Centre exam files</span> → <span class="ui">Download the exam file</span> gives one file for every centre and date; <span class="ui">Setup codes (CSV)</span> gives each centre’s setup code. Candidates you allocate or change later reach centres with internet by themselves; for a centre without internet, make the file again and send it.</li>
           <li>Minutes before each shift, give its start code to the centre, unless the centre’s host is online.</li>
           <li>After the exam, receive the responses: they arrive by themselves from online centres; otherwise upload the centre’s response file (<code>.fcres</code>) in the admin.</li>
         </ol>
@@ -434,11 +436,11 @@
             Then choose <span class="ui">Add</span>.
           </li>
           <li>The organisation’s exam appears with its own address under <span class="ui">Exam computers open</span>, such as <span class="addr">http://192.168.1.10:8001</span>. Write it down: you’ll type it on that organisation’s exam computers.</li>
-          <li>Choose <span class="ui">Open the monitor</span>. It asks for today’s exam file. If you have it, see <a href="#part-6">Part 6</a>; if not, you can close the browser. The service keeps running.</li>
+          <li>Choose <span class="ui">Open the monitor</span>. It asks for today’s exam files. If you have them, see <a href="#part-6">Part 6</a>; if not, you can close the browser. The service keeps running.</li>
         </ol>
 
         <h3>More than one organisation at the centre</h3>
-        <p>When several organisations hold exams at the centre, even in the same shift, each one runs separately on the same host: its own setup code, exam file, records, monitor, backups and response file. On the home page, choose <span class="ui">Add an organisation’s exam</span> again with the other organisation’s setup code. Each gets its own address, differing in one digit:</p>
+        <p>When several organisations hold exams at the centre, even in the same shift, each one runs separately on the same host: its own setup code, exam files, records, monitor, backups and response file. On the home page, choose <span class="ui">Add an organisation’s exam</span> again with the other organisation’s setup code. Each gets its own address, differing in one digit:</p>
         <div class="table-wrap">
           <table>
             <thead><tr><th scope="col">Organisation</th><th scope="col">Its exam computers open</th></tr></thead>
@@ -449,7 +451,7 @@
             </tbody>
           </table>
         </div>
-        <p>A candidate can sign in only at their own organisation’s address. If a setup code was mistyped, the exam can be removed from the home page until its exam file has been opened.</p>
+        <p>A candidate can sign in only at their own organisation’s address. If a setup code was mistyped, the exam can be removed from the home page until an exam file has been opened in it.</p>
         <div class="note tip"><strong>Opening the monitor later</strong><p>Double-click <strong>Exam Centre Monitor</strong> on the desktop. With one organisation it opens its monitor; with several, the home page lists them. The monitor opens only on the host computers themselves, never on an exam computer.</p></div>
         <div class="note warn"><strong>If a message says the monitor needs Chrome, Edge or Firefox</strong><p>Install Chrome 109 or Firefox 115 ESR (the last versions for Windows 7), then open the shortcut again.</p></div>
         <a class="back" href="#contents">Back to the steps</a>
@@ -464,7 +466,7 @@
         <ol class="steps">
           <li>On another computer on the same network (prepared as in <a href="#part-1">Part 1</a>), run the same installer, as in <a href="#part-3">Part 3</a>.</li>
           <li>On its home page, add the organisation’s exam with the <strong>same</strong> setup code, choose <strong>A backup host</strong>, and a name such as “Backup 1”. With several organisations, add each one the same way.</li>
-          <li>The backup finds the main host on the network by itself and takes the day’s exam file from it. You don’t open the file on a backup.</li>
+          <li>The backup finds the main host on the network by itself and takes the exam files from it. You don’t open the files on a backup.</li>
           <li>On the main host’s monitor, open <span class="ui">Hosts and clock</span>. Every host should show <span class="badge b-ok">Connected, up to date</span>.</li>
         </ol>
         <div class="note tip"><strong>If the hosts don’t find each other</strong><p>Some networks block computers from announcing themselves. On the backup’s monitor, open <span class="ui">Hosts and clock</span> and type the main host’s address for that organisation, such as <span class="mono">192.168.1.10:8001</span>, under <span class="ui">Add a host by its address</span>.</p></div>
@@ -485,7 +487,7 @@
         </ol>
         <p>On the monitor’s <span class="ui">Computers</span> page, each connected computer appears as <span class="badge b-muted">Free</span>.</p>
         <div class="note tip"><strong>No computer is assigned beforehand</strong><p>Any candidate can sit at any of their organisation’s computers. The computer becomes theirs when they sign in. With several organisations, set each computer to its organisation’s address for the day.</p></div>
-        <div class="note"><strong>Before the day’s file is opened</strong><p>The page says “This computer is connected to the exam centre” and checks again every 15 seconds. The sign-in page appears once the main host has today’s file.</p></div>
+        <div class="note"><strong>Before the day’s files are opened</strong><p>The page says “This computer is connected to the exam centre” and checks again every 15 seconds. The sign-in page appears once the main host has today’s files.</p></div>
         <a class="back" href="#contents">Back to the steps</a>
       </div>
     </details>
@@ -494,12 +496,14 @@
 
     <!-- 6 -->
     <details class="part" id="part-6">
-      <summary><span class="n">6</span><span class="titles"><h2>Open the day’s exam file</h2><span class="meta">On the main host · and check the clock</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></summary>
+      <summary><span class="n">6</span><span class="titles"><h2>Open the exam files</h2><span class="meta">On the main host · one per test · and check the clock</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></summary>
       <div class="body">
         <ol class="steps">
-          <li>Copy the exam file from the main office, such as <code>CO-01_DEL01_2026-12-02.fctest</code>, to the main host.</li>
-          <li>Double-click it. It goes to its own organisation’s exam by itself, and that monitor opens with the day: the centre, the date, the shifts with <span class="badge b-serious">Paper locked</span>, and the candidates. You can also drop the file onto the monitor’s <span class="ui">Open today’s exam file</span> page.</li>
-          <li>Backup hosts take the file from the main host by themselves within a few seconds.</li>
+          <li>Copy the exam files from the main office to the main host. There’s one for each test, such as <code>CO-01_1914926214.fctest</code>, holding every date of the test. Every centre gets the same file.</li>
+          <li>Double-click each one, once. It goes to its own organisation’s exam by itself, and that monitor opens with today’s exam day: the centre, the date, the shifts with <span class="badge b-serious">Paper locked</span>, and your centre’s candidates. If the test is on a later day, the file is kept and that day opens by itself on its date. You can also drop several files at once onto the monitor’s <span class="ui">Open today’s exam files</span> page, or later under <span class="ui">Hosts and clock</span> → <span class="ui">Today’s exam files</span>, which lists the files open.</li>
+          <li>If the main office sends a test’s file again, open the new one. It replaces the older one for that test and keeps everything recorded so far. An older file is refused.</li>
+          <li>With internet on the host, candidates the main office allocates or changes after making the file, and candidates’ photos, arrive by themselves within a minute or two. Without internet the exam runs without photos.</li>
+          <li>Backup hosts take the files from the main host by themselves within a few seconds.</li>
           <li>Check the <strong>centre time</strong> at the top right of the monitor. Shifts open and close by this clock (Indian Standard Time).
             <ul>
               <li>If it’s wrong, open <span class="ui">Hosts and clock</span>, type the correct time under <span class="ui">Correct time</span> (such as 09:41), and choose <span class="ui">Set the clock</span>. Every host follows.</li>
@@ -513,6 +517,7 @@
             <thead><tr><th scope="col">If the monitor says</th><th scope="col">Do this</th></tr></thead>
             <tbody>
               <tr><td>This file is for another centre</td><td>Ask the main office for your centre’s file.</td></tr>
+              <tr><td>This exam file has no candidates for this centre</td><td>Ask the main office whether your centre is in this test, and check the setup code with them.</td></tr>
               <tr><td>This file doesn’t match the setup code typed on this computer</td><td>Check the setup code with the main office.</td></tr>
               <tr><td>No exam on this computer is for this file’s centre</td><td>Add the organisation’s exam on the home page with its setup code first.</td></tr>
               <tr><td>This file has been changed or didn’t come from the main office</td><td>Don’t use it. Ask the main office for a new one.</td></tr>
@@ -520,7 +525,7 @@
             </tbody>
           </table>
         </div>
-        <div class="note tip"><strong>A newer file for the same day</strong><p>If the main office sends a corrected file (for example, a candidate added), open it the same way. It replaces the earlier one and keeps everything already recorded.</p></div>
+        <div class="note tip"><strong>A newer file for the same test</strong><p>If the main office sends a corrected file (for example, without internet at the centre, a candidate added), open it the same way. It replaces the earlier one and keeps everything already recorded.</p></div>
         <a class="back" href="#contents">Back to the steps</a>
       </div>
     </details>
@@ -552,7 +557,7 @@
       <summary><span class="n">8</span><span class="titles"><h2>Candidates sign in and write</h2><span class="meta">What candidates see, and how to help them</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></summary>
       <div class="body">
         <ol class="steps">
-          <li>The candidate sits at any free computer and signs in with their <strong>enrolment number and password</strong>. The exam goes to full screen.</li>
+          <li>The candidate sits at any free computer and signs in with their <strong>enrolment number (or email) and password</strong> under <span class="ui">Login ID</span>. The exam goes to full screen.</li>
           <li>They read the instructions, choose their language and category, tick the declaration, and choose <span class="ui">I am ready to begin</span>.</li>
           <li>They answer with <span class="ui">Save &amp; Next</span>. Every saved answer is on the host’s disk, and the backup’s, within a fraction of a second.</li>
           <li>They finish with <span class="ui">Submit</span>. When the time runs out, the test is submitted by itself. Full screen ends after submitting.</li>
@@ -561,8 +566,8 @@
           <table>
             <thead><tr><th scope="col">The candidate sees</th><th scope="col">Why, and what to do</th></tr></thead>
             <tbody>
-              <tr><td>Invalid enrollment number or password</td><td>A typing mistake. After 5 wrong passwords, signing in is blocked for 15 minutes; the monitor shows it.</td></tr>
-              <tr><td>This enrolment number isn’t on this centre’s list for today</td><td>The candidate may be at the wrong centre, or on the wrong day. Check their admit card; the monitor shows the number tried.</td></tr>
+              <tr><td>Invalid login ID or password</td><td>A typing mistake. After 5 wrong passwords, signing in is blocked for 15 minutes; the monitor shows it.</td></tr>
+              <tr><td>This login ID isn’t on this centre’s list for today</td><td>The candidate may be at the wrong centre, or on the wrong day. Check their admit card; the monitor shows what they typed. If they should sit here, add them (below).</td></tr>
               <tr><td>Your test opens at 10:00</td><td>Too early: they sign in at the shift’s start.</td></tr>
               <tr><td>Your test hasn’t been unlocked yet</td><td>Enter the shift’s start code (<a href="#part-7">Part 7</a>).</td></tr>
               <tr><td>The exam app is locked</td><td>The candidate left the exam screen 3 times. They sign in again with you present and carry on where they were.</td></tr>
@@ -570,6 +575,13 @@
             </tbody>
           </table>
         </div>
+        <h3>A candidate who isn’t on the list</h3>
+        <ol class="steps">
+          <li>On the monitor’s <span class="ui">Candidates</span> page, choose <span class="ui">Add a candidate</span>.</li>
+          <li>Type their name, their email and a password of their choice: anything with at least 4 characters, such as <code>0000</code>. Choose <span class="ui">Add the candidate</span>.</li>
+          <li>They sit the test that’s on now, or the next one today if late entry for it is over. They sign in with the email as their <span class="ui">Login ID</span> and that password. The monitor marks them <span class="ui">Added here</span>.</li>
+        </ol>
+        <p>The main office adds them to its records when the answers arrive. If someone is already registered there with that email, the main office checks it’s the same person.</p>
         <a class="back" href="#contents">Back to the steps</a>
       </div>
     </details>
@@ -582,7 +594,7 @@
         <ul>
           <li><span class="ui">Overview</span>: candidates expected, writing, submitted, signed in but not started, and not yet arrived; the number needing attention; each shift and its paper; progress per test.</li>
           <li><span class="ui">Computers</span>: a tile for every exam computer, with its candidate, answers given and time left. Filter by status, or search by computer, name or enrolment number.</li>
-          <li><span class="ui">Candidates</span>: everyone on today’s list. Choose a candidate to see their photo, computer, times and what happened, such as leaving the screen or moving computers.</li>
+          <li><span class="ui">Candidates</span>: everyone on today’s list. Choose a candidate to see their photo, computer, times and what happened, such as leaving the screen or moving computers. <span class="ui">Add a candidate</span> adds someone who isn’t on the list (<a href="#part-8">Part 8</a>).</li>
           <li><span class="ui">Alerts</span>: what needs you now, and what’s been dealt with. Urgent alerts sound a chime; switch it with <span class="ui">Sound on</span>/<span class="ui">Sound off</span>. Choose <span class="ui">Dealt with</span> when handled; every host sees it.</li>
           <li><span class="ui">End of day</span> and <span class="ui">Hosts and clock</span>: see <a href="#part-12">Part 12</a> and <a href="#part-6">Part 6</a>.</li>
         </ul>
@@ -649,13 +661,15 @@
           <li><strong>With a backup host:</strong> the exam computers carry on with the backup by themselves, and candidates notice nothing. Fix and restart the main host when you can. It copies everything it missed from the backup by itself.
             <br>If an exam computer has to be reloaded while the main host is off, open the <strong>backup host’s</strong> address on it and the candidate signs in again.</li>
           <li><strong>Without a backup host:</strong> switch the host back on. FC Exam Centre starts by itself with Windows, with everything saved up to the moment it stopped. Exam computers carry on when it’s back, and send anything they held.</li>
+          <li><strong>If the host can’t be used again:</strong> install FC Exam Centre on another computer with the same setup code and open the same exam files. With internet, it gets back every record the hosts sent to the main office, and candidates carry on from there.</li>
         </ul>
 
         <h3>A power cut at the centre</h3>
         <ol class="steps">
           <li>Switch on the network switch and the host computers first, then the exam computers.</li>
-          <li>Candidates sign in again and carry on where they were. Time while the computers were off isn’t charged beyond 90 seconds.</li>
+          <li>Candidates sign in again and carry on where they were: the same answers, the same question and their time left. Time while the computers were off isn’t charged beyond 90 seconds.</li>
         </ol>
+        <p>Every saved answer is on the host’s disk before the candidate sees it saved, and on each backup host. With internet, it also reaches the main office within seconds, so it’s safe even if every computer at the centre is lost.</p>
         <div class="note danger"><strong>Never, on an exam day</strong><p>Never delete <code>C:\ProgramData\FC Exam Centre</code>, restore a host from a backup image, reinstall Windows on it, or run disk-reset software. Those records are the only copy until the main office has them.</p></div>
         <a class="back" href="#contents">Back to the steps</a>
       </div>
@@ -683,7 +697,7 @@
       <summary><span class="n">12</span><span class="titles"><h2>Send the responses</h2><span class="meta">By themselves with internet · otherwise the response file</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></summary>
       <div class="body">
         <h3>With internet on the host</h3>
-        <p>Every answer and event goes to the main office as it happens. On <span class="ui">End of day</span>, the monitor says “every record has reached the main office. Nothing more to do.”</p>
+        <p>Every answer and event goes to the main office as it happens. On <span class="ui">End of day</span>, the monitor says “every record has reached the main office. Nothing more to do.” The host also gets the main office’s latest candidate list and photos, and any records a lost host had sent.</p>
 
         <h3>Without internet</h3>
         <ol class="steps">
@@ -710,7 +724,7 @@
         </ul>
 
         <h3>The page says “The exam isn’t ready on this computer yet”</h3>
-        <p>The host hasn’t opened today’s exam file yet (<a href="#part-6">Part 6</a>).</p>
+        <p>The host hasn’t opened today’s exam files yet (<a href="#part-6">Part 6</a>).</p>
 
         <h3>The monitor doesn’t open</h3>
         <ul>
@@ -751,8 +765,8 @@
 <script>
   (function () {
     // --- Download: asks for the download code (only to keep down needless downloads). -----------
-    // Put the public link to the installer here.
-    var DOWNLOAD_URL = 'https://REPLACE-WITH-S3-BUCKET.s3.ap-south-1.amazonaws.com/fc-exam-centre/FCExamCentre-32bit.exe';
+    // The installer, in the same folder as this page.
+    var DOWNLOAD_URL = 'FCExamCentre-32bit.exe';
     // SHA-256 of 'fc-exam-centre/download/v1:' + the download code; the code itself isn't in the page.
     var CODE_HASH = 'b827b18d91e8a3862683d9625b8c64672b19a5083660e5954355fbcc7f0e16dc';
 
@@ -802,24 +816,19 @@
       return hex;
     }
     function start() {
-      if (DOWNLOAD_URL.indexOf('REPLACE-WITH') !== -1) {
-        say('The download isn’t available here yet. Ask the main office for the installer.', 'wait');
-        return;
-      }
-      // In a hidden frame, so this page stays open whatever the link returns.
-      var frame = document.getElementById('dl-frame');
-      if (!frame) {
-        frame = document.createElement('iframe');
-        frame.id = 'dl-frame';
-        frame.title = 'Download';
-        frame.hidden = true;
-        document.body.appendChild(frame);
-      }
-      frame.src = DOWNLOAD_URL;
+      // A link to the file beside this page with "download", so this page stays open.
+      var link = document.createElement('a');
+      link.href = DOWNLOAD_URL;
+      link.setAttribute('download', 'FCExamCentre-32bit.exe');
+      link.hidden = true;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
       msg.className = 'dl-msg ok';
       msg.textContent = 'Your download is starting. If it doesn’t, ';
       var direct = document.createElement('a');
       direct.href = DOWNLOAD_URL;
+      direct.setAttribute('download', 'FCExamCentre-32bit.exe');
       direct.textContent = 'use this link';
       msg.appendChild(direct);
       msg.appendChild(document.createTextNode('.'));
