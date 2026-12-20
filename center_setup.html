@@ -1,10 +1,11 @@
 <!doctype html>
 <!--
-  FC Exam Centre — setup guide for exam centres.
+  FreeCo CBT — setup guide for exam centres.
   Self-contained: no outside fonts, scripts or images, so it can be attached to any website.
 
-  DOWNLOAD: FCExamCentre-32bit.exe goes in the same folder as this page (DOWNLOAD_URL in the
-  <script> at the bottom is that file's name). It must be the release build made with the main
+  DOWNLOAD: FreeCo-CBT-64bit.exe and FreeCo-CBT-32bit.exe go in a folder named latest_exe beside
+  this page (DOWNLOADS in the <script> at the bottom). To publish a new version, replace the two
+  files there; the page doesn't change. They must be the release builds made with the main
   office's production key (centre_server: OUT=release FC_ISSUER_KEY=… ./build.sh). The page asks
   for the download code before downloading; the code itself isn't in the page, only a hash of it
   (CODE_HASH), so changing the code means changing the hash. On GitHub Pages, commit the .exe as a
@@ -15,8 +16,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Step-by-step guide for exam centres: preparing the lab, installing FC Exam Centre on the host computers, connecting exam computers, running each shift and sending the responses.">
-<title>Exam centre setup guide · FC Exam Centre</title>
+<meta name="description" content="Step-by-step guide for exam centres: preparing the lab, installing FreeCo CBT on the host computers, connecting exam computers, running each shift and sending the responses.">
+<title>Exam centre setup guide · FreeCo CBT</title>
 <style>
   :root {
     --bg: #f4f6f9;
@@ -205,6 +206,9 @@
   .dl-msg { grid-column: 1 / -1; margin: 0; font-size: .93rem; font-weight: 600; min-height: 1.4em; }
   .dl-msg.error { color: var(--critical); }
   .dl-msg.ok { color: var(--ok); }
+  .btn-outline { background: var(--surface); color: var(--text); border-color: var(--line); }
+  .btn-outline:hover { background: var(--surface-2); color: var(--text); }
+  .download .dl-which { grid-column: 1 / -1; font-size: .9rem; max-width: 46rem; }
   @media (max-width: 640px) { .dl-form { grid-template-columns: 1fr; } }
 
   .code-sample { font-family: Consolas, "SF Mono", Menlo, monospace; letter-spacing: .08em; font-weight: 600; background: var(--surface-2); border: 1px dashed var(--line); padding: .1em .45em; border-radius: 6px; overflow-wrap: anywhere; }
@@ -245,13 +249,13 @@
 
 <header class="hero">
   <div class="wrap">
-    <p class="eyebrow">FC Exam Centre · Guide for exam centres</p>
+    <p class="eyebrow">FreeCo CBT · Guide for exam centres</p>
     <h1>Setting up and running an exam centre</h1>
-    <p class="lead">Everything from preparing the lab to sending the responses: installing FC Exam Centre on the host computers, connecting the exam computers, running each shift, and what to do when something fails. Open only the part you need.</p>
+    <p class="lead">Everything from preparing the lab to sending the responses: installing FreeCo CBT on the host computers, connecting the exam computers, running each shift, and what to do when something fails. Open only the part you need.</p>
     <div class="hero-actions">
       <a class="btn btn-light" href="#download">
         <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Download FC Exam Centre
+        Download FreeCo CBT
       </a>
       <a class="btn btn-ghost-light" href="#contents">See the steps</a>
     </div>
@@ -270,7 +274,7 @@
       </div>
       <div class="card role">
         <h3>Server admin at the centre</h3>
-        <p>Installs FC Exam Centre on the host computers, opens each test’s exam file, unlocks each shift and watches the monitor in the server room.</p>
+        <p>Installs FreeCo CBT on the host computers, opens each test’s exam file, unlocks each shift and watches the monitor in the server room.</p>
       </div>
       <div class="card role">
         <h3>Lab staff and invigilators</h3>
@@ -281,7 +285,7 @@
     <h2 class="section-title">The exam day at a glance</h2>
     <ol class="timeline">
       <li class="card"><span class="when">A week before</span><span class="what">Prepare the lab and get the setup code and download code from the main office. <a href="#part-1">Part 1</a>, <a href="#part-2">Part 2</a></span></li>
-      <li class="card"><span class="when">A few days before</span><span class="what">Install FC Exam Centre on the main host and any backup hosts, and connect every exam computer once. <a href="#part-3">Parts 3–5</a></span></li>
+      <li class="card"><span class="when">A few days before</span><span class="what">Install FreeCo CBT on the main host and any backup hosts, and connect every exam computer once. <a href="#part-3">Parts 3–5</a></span></li>
       <li class="card"><span class="when">A few days before</span><span class="what">Open each test’s exam file when it arrives (once: each exam day opens by itself), then check the clock and the computers on the day. <a href="#part-6">Part 6</a></span></li>
       <li class="card"><span class="when">Before each shift</span><span class="what">Type the shift’s start code when the main office gives it (it unlocks by itself with internet). <a href="#part-7">Part 7</a></span></li>
       <li class="card"><span class="when">During the shift</span><span class="what">Candidates sign in on any computer. Watch the monitor and act on alerts. <a href="#part-8">Parts 8–10</a></span></li>
@@ -348,7 +352,7 @@
         <h3>Network</h3>
         <ul>
           <li>Every computer on the same network, through switches. A router isn’t needed for the exam itself.</li>
-          <li>If the computers run security software with its own firewall, allow FC Exam Centre on the host computers. The installer sets up the Windows firewall by itself.</li>
+          <li>If the computers run security software with its own firewall, allow FreeCo CBT on the host computers. The installer sets up the Windows firewall by itself.</li>
         </ul>
         <div class="note tip"><strong>How big?</strong><p>One host serves up to 500 exam computers, and the exams of several organisations at once. A backup host is strongly recommended for any centre: without one, a failed host disk is the only thing that could lose answers.</p></div>
         <a class="back" href="#contents">Back to the steps</a>
@@ -365,8 +369,9 @@
             <tbody>
               <tr><td>Setup code</td><td><span class="code-sample">DEL01-K7Q2M-9XHRT-4WZPA-3NCVE</span><br><span class="meta">The centre code, then 20 letters and numbers</span></td><td>Once, for each organisation holding exams at the centre</td><td>Setting up the organisation’s exam on each host computer. Only its files open with it. <strong>Keep it private.</strong></td></tr>
               <tr><td>Download code</td><td><span class="code-sample">••••••••</span></td><td>Once</td><td>Downloading the installer from this page (<a href="#download">download</a>)</td></tr>
-              <tr><td>The installer</td><td><code>FCExamCentre-32bit.exe</code></td><td>Once</td><td>Installing on the host computers. The same program for every centre and organisation.</td></tr>
-              <tr><td>Exam files</td><td><code>CO-01_1914926214.fctest</code><br><span class="meta">Organisation, test code</span></td><td>One for each test, a few days before its first exam date (again if the main office changes it)</td><td>Every date and shift of the test, its paper, and the candidates of every centre in it, locked. Your host reads only your centre’s candidates. Candidates’ photos aren’t in it: a host with internet downloads them.</td></tr>
+              <tr><td>The installer</td><td><code>FreeCo-CBT-64bit.exe</code><br>or <code>FreeCo-CBT-32bit.exe</code></td><td>Once</td><td>Installing on the host computers. The same program for every centre and organisation, for 64-bit or 32-bit Windows.</td></tr>
+              <tr><td>Exam files</td><td><code>CO-01_1914926214_v3.fctest</code><br><span class="meta">Organisation, test code, version</span></td><td>One for each test, a few days before its first exam date (again if the main office changes it)</td><td>Every date and shift of the test, its paper, and the candidates of every centre in it, locked. Your host reads only your centre’s candidates. Candidates’ photos aren’t in it: a host with internet downloads them.</td></tr>
+              <tr><td>Update files</td><td><code>CO-01_1914926214_v3-to-v4.fcupdate</code><br><span class="meta">From version 3 to version 4</span></td><td>When the main office changes a test after sending its file</td><td>Only what changed since a version you already have, so it’s small. Opened like an exam file.</td></tr>
               <tr><td>Start code</td><td><span class="code-sample">8MXQ4-TR2KD</span><br><span class="meta">10 letters and numbers</span></td><td>Minutes before each shift, by phone or message</td><td>Unlocking the shift’s paper. With internet on the host, it arrives by itself.</td></tr>
             </tbody>
           </table>
@@ -378,9 +383,10 @@
           <li>Set up the centre, with its code, labs and seats.</li>
           <li>Schedule each test in its shifts and publish it.</li>
           <li>Allocate candidates to the centre for the exam date.</li>
-          <li>Give the centre its setup code (the centre code, then 20 letters and numbers) and the download code, once, to the person who installs the hosts.</li>
-          <li>A few days before a test’s first exam date, send its exam file (<code>.fctest</code>) to every centre in it. On the test’s page in the admin, <span class="ui">Centre exam files</span> → <span class="ui">Download the exam file</span> gives one file for every centre and date; <span class="ui">Setup codes (CSV)</span> gives each centre’s setup code. Candidates you allocate or change later reach centres with internet by themselves; for a centre without internet, make the file again and send it.</li>
-          <li>Minutes before each shift, give its start code to the centre, unless the centre’s host is online.</li>
+          <li>Give the centre its setup code (the centre code, then 20 letters and numbers) and the download code, once, to the person who installs the hosts. Each centre’s setup code is on the <span class="ui">Centres</span> page in the admin: the eye beside the dots shows it.</li>
+          <li>A few days before a test’s first exam date, send its exam file (<code>.fctest</code>) to every centre in it. On the test’s page in the admin, <span class="ui">Centre exam files</span> → <span class="ui">Download the exam file</span> gives one file for every centre and date. Candidates you allocate or change later reach centres with internet by themselves; for a centre without internet, make the file again and send it.</li>
+          <li>If you change a test after sending its file, the panel’s <span class="ui">Versions sent out</span> lists every version made and what changed in each. <span class="ui">Download update from version 3</span> gives a small <code>.fcupdate</code> file with only the changes since version 3, for centres that have that version. Centres without any version need the whole exam file.</li>
+          <li>Minutes before each shift, give its start code to the centre, unless the centre’s host is online. The test’s <span class="ui">Centre exam files</span> panel shows each start code from 3 hours before its shift.</li>
           <li>After the exam, receive the responses: they arrive by themselves from online centres; otherwise upload the centre’s response file (<code>.fcres</code>) in the admin.</li>
         </ol>
         <a class="back" href="#contents">Back to the steps</a>
@@ -394,8 +400,8 @@
         <div class="download" id="download">
           <span class="icon"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           <div>
-            <h3>FC Exam Centre for Windows</h3>
-            <p>Windows 7 SP1 and later, 32-bit and 64-bit · about 7 MB · one program for every centre</p>
+            <h3>FreeCo CBT for Windows</h3>
+            <p>Windows 7 SP1 and later · 64-bit and 32-bit · about 7 MB · one program for every centre</p>
           </div>
           <form class="dl-form" id="dl-form" novalidate>
             <label for="dl-code">Download code
@@ -403,15 +409,17 @@
               <span class="hint">From the main office.</span>
             </label>
             <div class="dl-actions">
-              <button type="submit" class="btn btn-primary">Download FC Exam Centre</button>
+              <button type="submit" class="btn btn-primary" data-file="64">Download 64-bit</button>
+              <button type="submit" class="btn btn-outline" data-file="32">Download 32-bit</button>
             </div>
             <p class="dl-msg" id="dl-msg" role="status" aria-live="polite"></p>
           </form>
+          <p class="dl-which"><strong>Which one?</strong> Most computers have 64-bit Windows. To check, open <span class="ui">Settings</span> → <span class="ui">System</span> → <span class="ui">About</span> and look at <span class="ui">System type</span>. On Windows 7, open <span class="ui">Control Panel</span> → <span class="ui">System</span>. When updating a host, download the same one as before. Not sure? The 32-bit one works on every computer.</p>
         </div>
 
         <ol class="steps">
-          <li>On the computer that will be the <strong>main host</strong>, type the download code above and choose <span class="ui">Download FC Exam Centre</span>. Or download it elsewhere and copy it there on a pen drive. The same program goes on every host.</li>
-          <li>Double-click <code>FCExamCentre-32bit.exe</code>.
+          <li>On the computer that will be the <strong>main host</strong>, type the download code above and choose <span class="ui">Download 64-bit</span> or <span class="ui">Download 32-bit</span>, to match its Windows. Or download it elsewhere and copy it there on a pen drive. The same program goes on every host.</li>
+          <li>Double-click <code>FreeCo-CBT-64bit.exe</code> (or <code>FreeCo-CBT-32bit.exe</code>).
             <ul>
               <li>Windows asks <span class="ui">Do you want to allow this app to make changes?</span> Choose <span class="ui">Yes</span>. Installing needs an administrator account.</li>
               <li>If Windows says <span class="ui">Windows protected your PC</span>, choose <span class="ui">More info</span>, then <span class="ui">Run anyway</span>. On Windows 7 a security warning may ask to <span class="ui">Run</span>.</li>
@@ -422,8 +430,9 @@
               <li>the program, in <code>C:\Program Files\FC Exam Centre</code>;</li>
               <li>a background service that starts with Windows and restarts itself if it ever stops;</li>
               <li>the firewall rule;</li>
-              <li>double-clicking <code>.fctest</code> files;</li>
-              <li>an <strong>Exam Centre Monitor</strong> shortcut on the desktop and in the Start menu.</li>
+              <li>double-clicking <code>.fctest</code> and <code>.fcupdate</code> files;</li>
+              <li>a <strong>FreeCo CBT</strong> shortcut, with the FreeCo logo, on the desktop and in the Start menu;</li>
+              <li><strong>FreeCo CBT</strong> in the list of installed programs (<span class="ui">Settings</span> → <span class="ui">Apps</span>, or <span class="ui">Control Panel</span> → <span class="ui">Programs and Features</span> on Windows 7), for removing it later.</li>
             </ul>
             <strong>It keeps this computer’s network address fixed.</strong> If the computer was getting its address automatically from the router, the installer keeps that same address for good. The network may drop for a few seconds while it does. The exam records go in <code>C:\ProgramData\FC Exam Centre</code>, which only administrators can open.
           </li>
@@ -452,7 +461,7 @@
           </table>
         </div>
         <p>A candidate can sign in only at their own organisation’s address. If a setup code was mistyped, the exam can be removed from the home page until an exam file has been opened in it.</p>
-        <div class="note tip"><strong>Opening the monitor later</strong><p>Double-click <strong>Exam Centre Monitor</strong> on the desktop. With one organisation it opens its monitor; with several, the home page lists them. The monitor opens only on the host computers themselves, never on an exam computer.</p></div>
+        <div class="note tip"><strong>Opening the monitor later</strong><p>Double-click <strong>FreeCo CBT</strong> on the desktop. With one organisation it opens its monitor; with several, the home page lists them. The monitor opens only on the host computers themselves, never on an exam computer.</p></div>
         <div class="note warn"><strong>If a message says the monitor needs Chrome, Edge or Firefox</strong><p>Install Chrome 109 or Firefox 115 ESR (the last versions for Windows 7), then open the shortcut again.</p></div>
         <a class="back" href="#contents">Back to the steps</a>
       </div>
@@ -499,9 +508,10 @@
       <summary><span class="n">6</span><span class="titles"><h2>Open the exam files</h2><span class="meta">On the main host · one per test · and check the clock</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></summary>
       <div class="body">
         <ol class="steps">
-          <li>Copy the exam files from the main office to the main host. There’s one for each test, such as <code>CO-01_1914926214.fctest</code>, holding every date of the test. Every centre gets the same file.</li>
+          <li>Copy the exam files from the main office to the main host. There’s one for each test, such as <code>CO-01_1914926214_v3.fctest</code> (version 3), holding every date of the test. Every centre gets the same file.</li>
           <li>Double-click each one, once. It goes to its own organisation’s exam by itself, and that monitor opens with today’s exam day: the centre, the date, the shifts with <span class="badge b-serious">Paper locked</span>, and your centre’s candidates. If the test is on a later day, the file is kept and that day opens by itself on its date. You can also drop several files at once onto the monitor’s <span class="ui">Open today’s exam files</span> page, or later under <span class="ui">Hosts and clock</span> → <span class="ui">Today’s exam files</span>, which lists the files open.</li>
           <li>If the main office sends a test’s file again, open the new one. It replaces the older one for that test and keeps everything recorded so far. An older file is refused.</li>
+          <li>An <strong>update file</strong> (<code>.fcupdate</code>) opens the same way, by double-clicking it or on the monitor. It needs the version it was made from: if this host doesn’t have that version, the monitor says which one it has, and you ask the main office for the right update or the whole file. Candidates already writing get the corrected paper within seconds, with their answers kept.</li>
           <li>With internet on the host, candidates the main office allocates or changes after making the file, and candidates’ photos, arrive by themselves within a minute or two. Without internet the exam runs without photos.</li>
           <li>Backup hosts take the files from the main host by themselves within a few seconds.</li>
           <li>Check the <strong>centre time</strong> at the top right of the monitor. Shifts open and close by this clock (Indian Standard Time).
@@ -525,7 +535,7 @@
             </tbody>
           </table>
         </div>
-        <div class="note tip"><strong>A newer file for the same test</strong><p>If the main office sends a corrected file (for example, without internet at the centre, a candidate added), open it the same way. It replaces the earlier one and keeps everything already recorded.</p></div>
+        <div class="note tip"><strong>A newer file for the same test</strong><p>If the main office sends a corrected file or an update (for example, without internet at the centre, a candidate added), open it the same way. It replaces the earlier version and keeps everything already recorded.</p></div>
         <a class="back" href="#contents">Back to the steps</a>
       </div>
     </details>
@@ -542,7 +552,7 @@
         </ol>
         <div class="note ok"><strong>With internet on the host</strong><p>The shift unlocks by itself when the main office releases its code. The monitor then says “(online)”. Keep the code to hand anyway, in case the connection drops.</p></div>
         <ul>
-          <li><strong>Candidates can sign in from the shift’s start time.</strong> Before that they see “Your test opens at 10:00. Please sign in then.”</li>
+          <li><strong>Once the paper is unlocked, candidates can sign in before the start time.</strong> They read the instructions while a countdown runs; <span class="ui">I am ready to begin</span> works from the start time. While the paper is still locked, before the start they see “Your test opens at 10:00. Please sign in then.”</li>
           <li><strong>If the paper is still locked at the start time,</strong> candidates see “Your test hasn’t been unlocked yet. Please wait for the invigilator.” The monitor shows <span class="badge b-critical">Act now</span>.</li>
           <li><strong>A wrong code</strong> is refused with “That start code doesn’t match”. Check it with the main office. After 10 tries in a minute, wait a minute.</li>
           <li><strong>Late entry</strong> closes at the time set for the shift. Ten minutes before, the monitor says how many candidates haven’t signed in yet.</li>
@@ -560,7 +570,8 @@
           <li>The candidate sits at any free computer and signs in with their <strong>enrolment number (or email) and password</strong> under <span class="ui">Login ID</span>. The exam goes to full screen.</li>
           <li>They read the instructions, choose their language and category, tick the declaration, and choose <span class="ui">I am ready to begin</span>.</li>
           <li>They answer with <span class="ui">Save &amp; Next</span>. Every saved answer is on the host’s disk, and the backup’s, within a fraction of a second.</li>
-          <li>They finish with <span class="ui">Submit</span>. When the time runs out, the test is submitted by itself. Full screen ends after submitting.</li>
+          <li>They finish with <span class="ui">Submit</span>. When the time runs out, the test is submitted by itself, without the feedback form; the main office sees why there’s no feedback. Full screen ends after submitting.</li>
+          <li>If the page is reloaded, or they sign in again, the test opens at the question they were on. With the secure browser on, one press of <span class="ui">Continue the test</span> takes it back to full screen.</li>
         </ol>
         <div class="table-wrap">
           <table>
@@ -568,13 +579,29 @@
             <tbody>
               <tr><td>Invalid login ID or password</td><td>A typing mistake. After 5 wrong passwords, signing in is blocked for 15 minutes; the monitor shows it.</td></tr>
               <tr><td>This login ID isn’t on this centre’s list for today</td><td>The candidate may be at the wrong centre, or on the wrong day. Check their admit card; the monitor shows what they typed. If they should sit here, add them (below).</td></tr>
-              <tr><td>Your test opens at 10:00</td><td>Too early: they sign in at the shift’s start.</td></tr>
+              <tr><td>Your test opens at 10:00</td><td>Too early, and the paper is still locked: they sign in at the shift’s start, or once you unlock it.</td></tr>
+              <tr><td>Your test starts in 4:12</td><td>Signed in early: they read the instructions and begin when the count reaches the start time.</td></tr>
               <tr><td>Your test hasn’t been unlocked yet</td><td>Enter the shift’s start code (<a href="#part-7">Part 7</a>).</td></tr>
-              <tr><td>The exam app is locked</td><td>The candidate left the exam screen 3 times. They sign in again with you present and carry on where they were.</td></tr>
-              <tr><td>You have signed in on another computer</td><td>The same candidate signed in somewhere else. Only the latest computer stays signed in.</td></tr>
+              <tr><td>Warning 1 of 2</td><td>The candidate pressed a key that isn’t allowed (function keys, Ctrl, Alt or Windows-key shortcuts, zooming) or left the test screen. The third time, the test locks.</td></tr>
+              <tr><td>How to proceed … Continue the test</td><td>The test locked. They press <span class="ui">Continue the test</span> and carry on at the same question. If the test is set to stay locked after repeated locks, the screen says how many locks are left.</td></tr>
+              <tr><td>Your test is locked. Please ask the invigilator.</td><td>The test locked three times and is set to stay locked. On the monitor it shows <span class="badge b-critical">Locked: unlock needed</span>: press <span class="ui">Unlock</span> beside the candidate’s name. Their screen opens the test again within seconds, at the same question. If it locks again, it stays locked again.</td></tr>
+              <tr><td>You’re already signed in on computer “PC-012”</td><td>The candidate is writing on that computer. They stay on it until you reallocate them on the monitor (below), even if it has stopped working.</td></tr>
+              <tr><td>Your exam is paused</td><td>The computer hasn’t reached the host, or its answers haven’t, for 30 seconds. It’s in the language they chose (English or Hindi for now). Check the computer’s network cable and the host. The exam carries on by itself once the connection is back; nothing is lost.</td></tr>
+              <tr><td>You’re being moved to another computer</td><td>Someone reallocated them on the monitor. Seat them at another computer to sign in.</td></tr>
             </tbody>
           </table>
         </div>
+        <h3>Moving a candidate to another computer (Reallocate)</h3>
+        <ol class="steps">
+          <li>On the monitor’s <span class="ui">Candidates</span> page, choose the candidate, then <span class="ui">Reallocate</span> and <span class="ui">Reallocate</span> again to confirm. For a candidate whose computer shows <span class="badge b-critical">Not responding</span>, <span class="ui">Reallocate</span> is also right beside their name.</li>
+          <li>If their computer still works, it says at once that they’re being moved, keeps every answer and goes back to sign-in.</li>
+          <li>They sign in at any other computer and carry on at the question they were on, with every answer and their time.</li>
+        </ol>
+        <p>Until you reallocate them, a candidate can’t sign in on another computer, even when theirs has stopped working. They can always sign in again on the same computer.</p>
+
+        <h3>After submitting</h3>
+        <p>The candidate sees that their exam was submitted. To ready the computer for the next candidate, choose <span class="ui">New session</span>, small, at the top right. It works once the host has the submission, and goes back to sign-in, keeping the computer’s name.</p>
+
         <h3>A candidate who isn’t on the list</h3>
         <ol class="steps">
           <li>On the monitor’s <span class="ui">Candidates</span> page, choose <span class="ui">Add a candidate</span>.</li>
@@ -594,9 +621,10 @@
         <ul>
           <li><span class="ui">Overview</span>: candidates expected, writing, submitted, signed in but not started, and not yet arrived; the number needing attention; each shift and its paper; progress per test.</li>
           <li><span class="ui">Computers</span>: a tile for every exam computer, with its candidate, answers given and time left. Filter by status, or search by computer, name or enrolment number.</li>
-          <li><span class="ui">Candidates</span>: everyone on today’s list. Choose a candidate to see their photo, computer, times and what happened, such as leaving the screen or moving computers. <span class="ui">Add a candidate</span> adds someone who isn’t on the list (<a href="#part-8">Part 8</a>).</li>
+          <li><span class="ui">Candidates</span>: everyone on today’s list. Choose a candidate to see their photo, computer, times and what happened, such as leaving the screen or moving computers, or to move them to another computer. <span class="ui">Add a candidate</span> adds someone who isn’t on the list (<a href="#part-8">Part 8</a>).</li>
           <li><span class="ui">Alerts</span>: what needs you now, and what’s been dealt with. Urgent alerts sound a chime; switch it with <span class="ui">Sound on</span>/<span class="ui">Sound off</span>. Choose <span class="ui">Dealt with</span> when handled; every host sees it.</li>
           <li><span class="ui">End of day</span> and <span class="ui">Hosts and clock</span>: see <a href="#part-12">Part 12</a> and <a href="#part-6">Part 6</a>.</li>
+          <li><span class="ui">History</span>: every day this host has held, with its tests and submissions, and its response file (<a href="#part-11">Part 11</a>).</li>
         </ul>
 
         <h3>Statuses</h3>
@@ -635,7 +663,7 @@
         </div>
 
         <h3>Where the monitor opens</h3>
-        <p>Only on the host computers, from the <strong>Exam Centre Monitor</strong> shortcut. Exam computers and any other computer on the network can’t open it. With several organisations, the <span class="ui">Other exams on this computer</span> button at the top switches between their monitors.</p>
+        <p>Only on the host computers, from the <strong>FreeCo CBT</strong> shortcut. Exam computers and any other computer on the network can’t open it. With several organisations, the <span class="ui">Other exams on this computer</span> button at the top switches between their monitors.</p>
         <a class="back" href="#contents">Back to the steps</a>
       </div>
     </details>
@@ -649,19 +677,19 @@
         <h3>An exam computer stops or freezes</h3>
         <ol class="steps">
           <li>The monitor shows <span class="badge b-critical">Not responding</span> for that computer within about 90 seconds.</li>
-          <li>Seat the candidate at a free computer (or the same one once restarted), and they sign in again. They may need to choose their category again and press <span class="ui">I am ready to begin</span>.</li>
+          <li>Seat the candidate at a free computer (or the same one once restarted), and they sign in again. If it says they’re already signed in on the frozen computer, wait a minute or move them on the monitor (<a href="#part-8">Part 8</a>). They may need to choose their category again and press <span class="ui">I am ready to begin</span>.</li>
           <li>They carry on at the same question with all their answers and their time. The monitor notes the move.</li>
         </ol>
 
         <h3>An exam computer loses the network</h3>
-        <p>The candidate can keep answering. Answers that couldn’t be sent are kept on that computer, even if it’s restarted. They’re sent as soon as it’s connected again. Reconnect the cable, or move the candidate as above if it can’t be fixed quickly.</p>
+        <p>Answers that couldn’t be sent are kept on that computer, even if it’s restarted, and sent as soon as it’s connected again. If the computer can’t reach the host for 30 seconds, the exam pauses and asks the candidate to call the invigilator; their clock stops on the screen. Reconnect the cable: the exam carries on by itself. If it can’t be fixed quickly, seat the candidate at another computer as above.</p>
 
         <h3>The main host fails</h3>
         <ul>
           <li><strong>With a backup host:</strong> the exam computers carry on with the backup by themselves, and candidates notice nothing. Fix and restart the main host when you can. It copies everything it missed from the backup by itself.
             <br>If an exam computer has to be reloaded while the main host is off, open the <strong>backup host’s</strong> address on it and the candidate signs in again.</li>
-          <li><strong>Without a backup host:</strong> switch the host back on. FC Exam Centre starts by itself with Windows, with everything saved up to the moment it stopped. Exam computers carry on when it’s back, and send anything they held.</li>
-          <li><strong>If the host can’t be used again:</strong> install FC Exam Centre on another computer with the same setup code and open the same exam files. With internet, it gets back every record the hosts sent to the main office, and candidates carry on from there.</li>
+          <li><strong>Without a backup host:</strong> switch the host back on. FreeCo CBT starts by itself with Windows, with everything saved up to the moment it stopped. Exam computers carry on when it’s back, and send anything they held.</li>
+          <li><strong>If the host can’t be used again:</strong> install FreeCo CBT on another computer with the same setup code and open the same exam files. With internet, it gets back every record the hosts sent to the main office, and candidates carry on from there.</li>
         </ul>
 
         <h3>A power cut at the centre</h3>
@@ -684,10 +712,12 @@
         <ol class="steps">
           <li>At the end of the shift, check the <span class="ui">Overview</span>: everyone who came should be <span class="badge b-done">Submitted</span>. When the time runs out the exam app submits by itself.</li>
           <li>If someone is still <span class="badge b-critical">Not responding</span> or <span class="badge b-serious">Locked</span>, open their name on <span class="ui">Candidates</span> and help them finish at a working computer.</li>
-          <li>Candidates see a summary of their attempt and may be asked for feedback. They leave when the invigilator allows.</li>
-          <li>For the <strong>next shift</strong>, start again from <a href="#part-7">Part 7</a>. Free computers are ready for the next candidates as they are.</li>
+          <li>Candidates see that their exam was submitted. Those who chose <span class="ui">Submit</span> themselves may be asked for feedback; not when the time ran out. They leave when the invigilator allows.</li>
+          <li>For the <strong>next shift</strong>, start again from <a href="#part-7">Part 7</a>. On each computer, choose <span class="ui">New session</span> at the top right to go back to sign-in for the next candidate.</li>
         </ol>
         <p>The <span class="ui">End of day</span> page shows how many submitted, how many are still at a computer, and who didn’t come.</p>
+        <h3>The next exam day</h3>
+        <p>On a new day the monitor starts fresh and asks for that day’s exam files (<a href="#part-6">Part 6</a>). Files already open for later dates carry on by themselves. Every earlier day stays on the host, with its tests, how many submitted, and <span class="ui">Download its response file</span>: under <span class="ui">History</span> in the monitor, and under <span class="ui">Earlier days</span> on the page that asks for the files.</p>
         <a class="back" href="#contents">Back to the steps</a>
       </div>
     </details>
@@ -720,7 +750,7 @@
           <li>Check it’s on the same network as the host, and its cable is in.</li>
           <li>Type the address exactly as the home page or <span class="ui">Hosts and clock</span> shows it, starting with <code>http://</code> and ending with the number after the colon, such as <code>:8001</code>.</li>
           <li>Check the host is on, and its own monitor opens.</li>
-          <li>If security software runs on the host, allow FC Exam Centre in it.</li>
+          <li>If security software runs on the host, allow FreeCo CBT in it.</li>
         </ul>
 
         <h3>The page says “The exam isn’t ready on this computer yet”</h3>
@@ -728,7 +758,7 @@
 
         <h3>The monitor doesn’t open</h3>
         <ul>
-          <li>Use the <strong>Exam Centre Monitor</strong> shortcut on the host’s desktop.</li>
+          <li>Use the <strong>FreeCo CBT</strong> shortcut on the host’s desktop.</li>
           <li>Wait a minute after switching the host on; the service starts with Windows.</li>
           <li>If it still doesn’t open, restart the host.</li>
         </ul>
@@ -746,18 +776,16 @@
         <p>The installer keeps the host’s address fixed. If the monitor says another computer is using it, or the host isn’t on its usual address, check the network cable, then ask the network person to reserve the address on the router (or keep it out of the range the router hands out).</p>
 
         <h3>Updating to a new version</h3>
-        <p>Run the new installer on each host, as in <a href="#part-3">Part 3</a>. It replaces the program and keeps the setup and every record. Update outside exam hours.</p>
+        <p>Run the new installer on each host, as in <a href="#part-3">Part 3</a>. Download the same one as before. If you’re not sure which that was, choose 32-bit: it was the only one offered at first, and it works on every computer. It replaces the program and keeps the setup and every record. Update outside exam hours. Older versions were called FC Exam Centre: the new one replaces their shortcuts with <strong>FreeCo CBT</strong>.</p>
 
         <h3>Removing the program</h3>
-        <p>Open the Command Prompt as administrator and run:</p>
-        <p><code>"C:\Program Files\FC Exam Centre\FCExamCentre.exe" uninstall</code></p>
-        <p>It removes the program, its service and shortcuts, and lets the network card get its address automatically again if the installer had fixed it. The exam records in <code>C:\ProgramData\FC Exam Centre</code> are kept. Delete them only when the main office says it has everything.</p>
+        <p>Open <span class="ui">Settings</span> → <span class="ui">Apps</span> (on Windows 7, <span class="ui">Control Panel</span> → <span class="ui">Programs and Features</span>), choose <strong>FreeCo CBT</strong> and <span class="ui">Uninstall</span>, then <span class="ui">Yes</span> when it asks. It removes the program, its service and shortcuts, and lets the network card get its address automatically again if the installer had fixed it. The exam records in <code>C:\ProgramData\FC Exam Centre</code> are kept. Delete them only when the main office says it has everything.</p>
         <a class="back" href="#contents">Back to the steps</a>
       </div>
     </details>
 
     <footer>
-      <p>FC Exam Centre · guide for exam centres. Times are Indian Standard Time. For help on the exam day, contact the main office.</p>
+      <p>FreeCo CBT · guide for exam centres. Times are Indian Standard Time. For help on the exam day, contact the main office.</p>
     </footer>
   </div>
 </main>
@@ -765,8 +793,11 @@
 <script>
   (function () {
     // --- Download: asks for the download code (only to keep down needless downloads). -----------
-    // The installer, in the same folder as this page.
-    var DOWNLOAD_URL = 'FCExamCentre-32bit.exe';
+    // The installers, in the latest_exe folder beside this page.
+    var DOWNLOADS = {
+      '64': 'latest_exe/FreeCo-CBT-64bit.exe',
+      '32': 'latest_exe/FreeCo-CBT-32bit.exe'
+    };
     // SHA-256 of 'fc-exam-centre/download/v1:' + the download code; the code itself isn't in the page.
     var CODE_HASH = 'b827b18d91e8a3862683d9625b8c64672b19a5083660e5954355fbcc7f0e16dc';
 
@@ -776,6 +807,12 @@
     var wrong = 0;
     var waitUntil = 0;
     var opened = false;
+    // The button pressed picks the file. Enter in the code field presses the first one (64-bit).
+    var chosen = '64';
+    var buttons = form.querySelectorAll('button[data-file]');
+    for (var b = 0; b < buttons.length; b++) {
+      buttons[b].addEventListener('click', function () { chosen = this.getAttribute('data-file'); });
+    }
 
     function say(text, kind) {
       msg.textContent = text;
@@ -816,19 +853,21 @@
       return hex;
     }
     function start() {
-      // A link to the file beside this page with "download", so this page stays open.
+      var url = DOWNLOADS[chosen] || DOWNLOADS['32'];
+      var name = url.slice(url.lastIndexOf('/') + 1);
+      // A link to the file with "download", so this page stays open.
       var link = document.createElement('a');
-      link.href = DOWNLOAD_URL;
-      link.setAttribute('download', 'FCExamCentre-32bit.exe');
+      link.href = url;
+      link.setAttribute('download', name);
       link.hidden = true;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
       msg.className = 'dl-msg ok';
-      msg.textContent = 'Your download is starting. If it doesn’t, ';
+      msg.textContent = 'The ' + (chosen === '64' ? '64-bit' : '32-bit') + ' download is starting. If it doesn’t, ';
       var direct = document.createElement('a');
-      direct.href = DOWNLOAD_URL;
-      direct.setAttribute('download', 'FCExamCentre-32bit.exe');
+      direct.href = url;
+      direct.setAttribute('download', name);
       direct.textContent = 'use this link';
       msg.appendChild(direct);
       msg.appendChild(document.createTextNode('.'));
